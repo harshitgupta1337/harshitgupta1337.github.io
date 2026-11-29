@@ -60,6 +60,19 @@ const providers = src.map((p) => {
   return rec;
 });
 
+// --- Site content (data/site-content.json) -----------------------------------
+// Every field ending in "Url" must be a real https:// or mailto: link, or a TODO placeholder.
+const content = read('data/site-content.json');
+const todos = [];
+(function walk(v, path) {
+  if (Array.isArray(v)) return v.forEach((x, i) => walk(x, `${path}[${i}]`));
+  if (v && typeof v === 'object') return Object.entries(v).forEach(([k, x]) => !k.startsWith('_') && walk(x, path ? `${path}.${k}` : k));
+  if (typeof v !== 'string') return;
+  if (/\bTODO\b/.test(v)) todos.push(path);
+  else if (/Url$/.test(path) && !/^(https:\/\/\S+|mailto:\S+@\S+)$/.test(v)) errors.push(`site-content.json ${path}: must start with https:// or mailto: (or be a TODO placeholder)`);
+})(content, '');
+for (const k of ['home', 'community', 'search', 'upcoming']) if (!content[k]) errors.push(`site-content.json: missing "${k}" section`);
+
 if (errors.length) {
   console.error('Data problems:\n - ' + errors.join('\n - '));
   process.exit(1);
@@ -70,3 +83,4 @@ writeFileSync(
   JSON.stringify({ generated: new Date().toISOString().slice(0, 10), providers })
 );
 console.log(`ok: ${providers.length} providers, ${Object.keys(zips).length} ZIPs`);
+if (todos.length) console.log(`note: ${todos.length} placeholders left in data/site-content.json:\n - ${todos.join('\n - ')}`);

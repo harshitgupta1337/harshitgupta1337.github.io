@@ -165,7 +165,10 @@
     badge.hidden = n === 0; badge.textContent = `${n} selected`;
     $('#clear-services').hidden = n === 0;
     $('#f-insurance').setAttribute('aria-pressed', S.insurance);
+    syncNext();
   }
+  // The picker sits above the ZIP step, so its button leads to the ZIP until a location is set.
+  function syncNext() { $('#see-results').textContent = S.anchor ? 'See results ↓' : 'Next: where are you? ↓'; }
 
   /* ---------- search ---------- */
   function say(text, kind = '') { const m = $('#loc-msg'); m.textContent = text; m.className = 'msg ' + kind; }
@@ -176,6 +179,7 @@
     map.setView(latlng, 12, { animate: !reduceMotion });
     say(text, 'ok');
     $('#zip').removeAttribute('aria-invalid');
+    syncNext();
     refresh();
   }
 
@@ -398,7 +402,9 @@
     $('#f-language').addEventListener('change', (e) => { S.language = e.target.value; refresh(); });
     $('#see-results').addEventListener('click', () => {
       $('#picker').open = false;
-      $('#tabs').scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+      const behavior = reduceMotion ? 'auto' : 'smooth';
+      if (S.anchor) $('#tabs').scrollIntoView({ block: 'start', behavior });
+      else { $('#search').scrollIntoView({ block: 'start', behavior }); $('#zip').focus({ preventScroll: true }); }
     });
     $('#view-toggle').addEventListener('click', () => {
       document.body.classList.toggle('show-map'); syncToggle(); map.invalidateSize();
@@ -413,9 +419,17 @@
         e.preventDefault(); setTab(tabs[j].dataset.tab); tabs[j].focus();
       });
     });
-    window.addEventListener('resize', debounce(() => map.invalidateSize(), 150));
+    window.addEventListener('resize', debounce(() => { if (document.body.dataset.route === 'search') map.invalidateSize(); }, 150));
     syncPicker(); syncToggle();
   }
 
-  load();
+  // The search lives on its own tab (see js/site.js). Load data and build the map the first time the tab
+  // is shown, so the map measures a visible container; afterwards just let Leaflet re-measure.
+  let started = false;
+  window.HeardMamaSearch = {
+    activate() {
+      if (!started) { started = true; load(); }
+      else if (map) map.invalidateSize();
+    },
+  };
 })();

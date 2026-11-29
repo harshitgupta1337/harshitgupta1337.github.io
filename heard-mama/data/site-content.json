@@ -1,0 +1,129 @@
+{
+  "_howToEdit": [
+    "This file holds the words and links for the Home, WhatsApp Community and Upcoming tabs, and the 'Get in touch!' box on Search Your Care.",
+    "Anything containing TODO is a placeholder. It shows on the site with a dashed outline until you replace it.",
+    "Fields ending in 'Url' must be a real link starting with https:// or mailto:, or a TODO placeholder. A TODO link shows as 'Link coming soon' instead of a button.",
+    "Set \"sample\": false (or delete it) on a group, testimonial or quote once it is real; that removes its 'Placeholder' tag.",
+    "Run `npm run build:data` after editing: it checks this file's links along with the provider data."
+  ],
+
+  "links": {
+    "feedbackUrl": "TODO: form link (https://...) or mailto:you@example.org for 'Get in touch!' and 'Tell us what you'd want'",
+    "contactUrl": "TODO: form link (https://...) or mailto:you@example.org for 'Contact us' on Home"
+  },
+
+  "home": {
+    "eyebrow": "Care for mama, baby & family",
+    "title": "Welcome to Heard Mama",
+    "welcome": [
+      "TODO: A short welcome in your own words (one or two sentences)."
+    ],
+    "ctas": [
+      { "label": "Search your care", "route": "search" },
+      { "label": "Join the WhatsApp community", "route": "community" }
+    ],
+    "about": {
+      "heading": "What is Heard Mama?",
+      "body": [
+        "Heard Mama is a free guide to care for pregnant and new mothers and their families: yoga, pelvic floor therapy, doulas, lactation support, therapy, childcare and more.",
+        "Search by ZIP code to find providers near you, providers who come to your home, and providers you can see online. There are no accounts and no sign-up, and nothing you type leaves your device."
+      ]
+    },
+    "vision": {
+      "heading": "Our vision",
+      "body": [
+        "TODO: Your vision for Heard Mama (a short paragraph or two)."
+      ]
+    },
+    "origin": {
+      "heading": "Started last November",
+      "body": [
+        "TODO: The short story of how Heard Mama started."
+      ],
+      "milestones": [
+        { "when": "TODO: Month Year", "text": "TODO: What happened (e.g. the first WhatsApp group opened)." },
+        { "when": "TODO: Month Year", "text": "TODO: Another milestone, or delete this entry." }
+      ]
+    },
+    "quote": {
+      "text": "TODO: Paste the quote you want to feature here.",
+      "attribution": "TODO: Who said it",
+      "source": "",
+      "sample": true
+    },
+    "contact": {
+      "heading": "Contact us",
+      "body": [
+        "Questions, ideas, or want to help? We'd love to hear from you."
+      ],
+      "linkLabel": "Contact us"
+    }
+  },
+
+  "community": {
+    "eyebrow": "Mamas supporting mamas",
+    "title": "WhatsApp Community",
+    "intro": [
+      "TODO: A sentence or two about who the community is for and what happens in the groups."
+    ],
+    "botNote": "These groups are managed by a bot. TODO: one line on what the bot does (for example, how joining or posting rules work).",
+    "privacyNote": "Join links open WhatsApp, a separate service with its own privacy policy.",
+    "groupsHeading": "Our groups",
+    "joinLabel": "Join",
+    "groups": [
+      {
+        "name": "TODO: Group name",
+        "description": "TODO: Who this group is for, in one sentence.",
+        "inviteUrl": "TODO: https://chat.whatsapp.com/... invite link",
+        "sample": true
+      },
+      {
+        "name": "TODO: Group name",
+        "description": "TODO: Who this group is for, in one sentence.",
+        "inviteUrl": "TODO: https://chat.whatsapp.com/... invite link",
+        "sample": true
+      },
+      {
+        "name": "TODO: Group name",
+        "description": "TODO: Who this group is for, in one sentence.",
+        "inviteUrl": "TODO: https://chat.whatsapp.com/... invite link",
+        "sample": true
+      }
+    ],
+    "testimonials": {
+      "heading": "What members say",
+      "items": [
+        { "quote": "TODO: A real member's words, shared with their permission.", "name": "TODO: Initials", "context": "TODO: Optional context, e.g. 'Mom of a 4-month-old'", "sample": true },
+        { "quote": "TODO: A real member's words, shared with their permission.", "name": "TODO: Initials", "context": "", "sample": true },
+        { "quote": "TODO: A real member's words, shared with their permission.", "name": "TODO: Initials", "context": "", "sample": true }
+      ]
+    }
+  },
+
+  "search": {
+    "getInTouch": {
+      "heading": "Get in touch!",
+      "body": "Couldn't find what you were looking for? Tell us what you needed and roughly where. It helps us decide what to add next.",
+      "linkLabel": "Tell us what's missing",
+      "note": "Opens a separate form or email. Only what you choose to write is shared."
+    }
+  },
+
+  "upcoming": {
+    "eyebrow": "On the way",
+    "title": "Upcoming",
+    "intro": "Things we're building next. They aren't available yet.",
+    "items": [
+      {
+        "name": "Prenatal and Postpartum Care Planning",
+        "badge": "Coming soon",
+        "status": "Not available yet",
+        "body": [
+          "A place to plan the care you'll want during pregnancy and after birth.",
+          "TODO: Describe what it will include and, if you like, roughly when you expect it."
+        ],
+        "ctaLabel": "Tell us what you'd want"
+      }
+    ]
+  }
+}

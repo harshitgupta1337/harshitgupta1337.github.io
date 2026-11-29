@@ -1,8 +1,30 @@
 # Heard Mama
 
-A free, static map of services for pregnant and postpartum mothers and their families.
-Visitors enter a ZIP code (or share their location), pick the services they need, and see
-matching providers in a list that follows the map. No accounts, no backend, no data collection.
+A free, static site for pregnant and postpartum mothers and their families. No accounts, no backend,
+no data collection.
+
+The site has four tabs, each with its own link (hash routes, so the back button works):
+
+| Tab | URL | What's on it |
+|---|---|---|
+| Home | `#/home` (default) | Welcome, what Heard Mama is, vision, origin story, a featured quote, contact |
+| WhatsApp Community | `#/community` | The WhatsApp groups with Join buttons, and testimonials |
+| Search Your Care | `#/search` | The ZIP / location search and map: answer "Who are you?" and "What are you looking for?", then enter a ZIP to see matching providers in a list that follows the map |
+| Upcoming | `#/upcoming` | Coming-soon features (Prenatal and Postpartum Care Planning) |
+
+## Edit the page text and links
+
+All copy and links for Home, WhatsApp Community, Upcoming and the "Get in touch!" box on Search Your Care live in
+`data/site-content.json`. No code changes are needed.
+
+- Anything containing `TODO` is a placeholder. It shows on the site with a dashed outline until you replace it.
+- `links.feedbackUrl` is the target for "Get in touch!" (Search) and "Tell us what you'd want" (Upcoming).
+  `links.contactUrl` is the target for "Contact us" (Home). Each one is a form link (`https://...`) or `mailto:`.
+- Each WhatsApp group has `name`, `description` and `inviteUrl`. Testimonials have `quote`, `name` and an optional `context`.
+- Set `"sample": false` (or delete it) once a group, testimonial or the quote is real. That removes its "Placeholder" tag.
+- A link field still set to `TODO` shows a greyed "Link coming soon" label instead of a button.
+- `npm run build:data` checks every `...Url` field (it must be `https://`, `mailto:` or a TODO) and lists the
+  placeholders you still have to fill in.
 
 ## Run it locally
 
@@ -65,12 +87,15 @@ headings and Jost body text. Buttons use the darker terracotta (#A35A3C) so crea
 ## Layout of the repo
 
 ```
-index.html          page
+index.html          the one page: header nav, support bar, and a <section class="view"> per tab
 css/styles.css      theme + layout
-js/app.js           all behaviour
+js/site.js          tab routing (#/home, #/community, #/search, #/upcoming) + renders data/site-content.json
+js/app.js           the search + map (starts the first time the Search tab opens)
 js/config.js        map start view, tile provider, staleness window
 js/vendor/          Leaflet 1.9.4 (BSD-2)
 fonts/              Jost + Cormorant Garamond (OFL), self-hosted
-data/               services.json, providers.src.json (you edit), providers.json + zips.json (generated)
-tools/              build-data.mjs (validate + build), seed-sample-data.mjs (one-off sample data)
+data/               site-content.json + services.json + providers.src.json (you edit),
+                    providers.json + zips.json (generated)
+tools/              build-data.mjs (validate + build, also checks site-content.json links),
+                    seed-sample-data.mjs (one-off sample data)
 ```
