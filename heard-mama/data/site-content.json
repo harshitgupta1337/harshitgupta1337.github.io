@@ -42,9 +42,6 @@
         "Moderated spaces, including invite-only groups for sensitive topics",
         "Weekly prompts, check-ins, polls, and story-sharing",
         "Respect, confidentiality, and kindness at the core"
-      ],
-      "after": [
-        "This site also helps you find care near you—yoga, pelvic floor therapy, doulas, lactation support, therapy, childcare and more—under Search Your Care. No accounts, no sign-up, and nothing you type leaves your device."
       ]
     },
     "vision": {
@@ -66,7 +63,7 @@
         },
         {
           "when": "Today",
-          "text": "170+ members across 20+ groups, with moderators in each group and in-person catch-ups for Massachusetts-based mothers."
+          "text": "170+ members across 20+ groups, with in-person catch-ups for Massachusetts-based mothers."
         },
         {
           "when": "Next",
