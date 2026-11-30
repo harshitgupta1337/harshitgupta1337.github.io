@@ -91,11 +91,12 @@
         cite.length ? h('figcaption', {}, '— ', cite.map((s, i) => [i ? ', ' : '', i ? h('cite', {}, t(s)) : t(s)])) : null),
 
       section('home-contact', c.contact.heading, paras(c.contact.body),
-        c.contact.name || c.contact.email
+        c.contact.name || c.contact.email || c.contact.phone
           ? h('p', { class: 'contact-card' },
-              c.contact.name ? h('strong', {}, t(c.contact.name)) : null,
-              c.contact.name && c.contact.email ? h('br') : null,
-              c.contact.email ? t(c.contact.email) : null)
+              [c.contact.name ? h('strong', {}, t(c.contact.name)) : null,
+               c.contact.email ? t(c.contact.email) : null,
+               c.contact.phone ? h('a', { href: 'tel:' + c.contact.phone.replace(/[^\d+]/g, '') }, c.contact.phone) : null]
+                .filter(Boolean).flatMap((x, i) => (i ? [h('br'), x] : [x])))
           : null,
         h('div', { class: 'cta-row' }, cta(links.contactUrl, c.contact.linkLabel))));
   }
