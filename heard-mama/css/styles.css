@@ -68,7 +68,6 @@ h1[tabindex="-1"]:focus, #main:focus{outline:none}
 .nav a[aria-current=page]{color:var(--cream); background:rgba(253,251,247,.12)}
 .nav a[aria-current=page]::after{content:""; position:absolute; left:14px; right:14px; bottom:6px; height:2px; border-radius:2px; background:var(--peach)}
 .brand-name{font:600 30px/1 var(--serif); letter-spacing:.01em}
-.brand-sub{font:500 11px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--peach)}
 .proto-chip{
   font:500 11px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase;
   color:var(--peach); border:1px solid rgba(232,183,157,.55); border-radius:999px; padding:7px 12px; white-space:nowrap;
