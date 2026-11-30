@@ -3,7 +3,7 @@
     "This file holds the words and links for the Home, WhatsApp Community and Upcoming tabs, and the 'Get in touch!' box on Search Your Care.",
     "Anything containing TODO is a placeholder. It shows on the site with a dashed outline until you replace it.",
     "Fields ending in 'Url' must be a real link starting with https:// or mailto:, or a TODO placeholder. A TODO link shows as 'Link coming soon' instead of a button. links.communityUrl is the main WhatsApp community invite (Home button + top of the Community tab).",
-    "Set \"sample\": false (or delete it) on a group, testimonial or quote once it is real; that removes its 'Placeholder' tag.",
+    "Set \"sample\": false (or delete it) on a testimonial or the quote once it is real; that removes its 'Placeholder' tag. Groups go in community.groupSections; \"approval\": true adds the 'Admin approval' tag, and an optional \"inviteUrl\" adds a Join button for that one group.",
     "Run `npm run build:data` after editing: it checks this file's links along with the provider data."
   ],
   "links": {
@@ -99,47 +99,164 @@
     "botNote": "These groups are managed by a bot. TODO: one line on what the bot does (for example, how joining or posting rules work).",
     "privacyNote": "Join links open WhatsApp, a separate service with its own privacy policy.",
     "groupsHeading": "Our groups",
-    "joinLabel": "Join",
-    "groups": [
+    "groupsIntro": [
+      "All groups live inside the Heard, Mama WhatsApp community. Join the community, then pick only the groups that feel relevant to you right now. You can join or leave groups anytime.",
+      "Groups marked “Admin approval” cover sensitive topics, so an admin approves each request to join."
+    ],
+    "approvalLabel": "Admin approval",
+    "groupSections": [
       {
-        "name": "TODO: Group name",
-        "description": "TODO: Who this group is for, in one sentence.",
-        "inviteUrl": "TODO: https://chat.whatsapp.com/... invite link",
-        "sample": true
+        "heading": "Before & beyond pregnancy",
+        "groups": [
+          {
+            "name": "Conception and pre-pregnancy",
+            "description": "A supportive space to share experiences, ask questions, and navigate the emotional and physical aspects of the conception journey—without pressure or judgment.",
+            "approval": true
+          },
+          {
+            "name": "Navigating the US healthcare system",
+            "description": "This group is for sharing experiences and practical tips around navigating the U.S. medical system during pregnancy, postpartum, and early parenting."
+          }
+        ]
       },
       {
-        "name": "TODO: Group name",
-        "description": "TODO: Who this group is for, in one sentence.",
-        "inviteUrl": "TODO: https://chat.whatsapp.com/... invite link",
-        "sample": true
+        "heading": "Pregnancy, month by month",
+        "groups": [
+          {
+            "name": "Month 1: Weeks 1–4",
+            "description": "For first symptoms, emotions, anxieties, and questions during the very beginning of pregnancy."
+          },
+          {
+            "name": "Month 2: Weeks 5–8",
+            "description": "A space to talk about nausea, fatigue, scans, fears, and small wins during this intense early phase."
+          },
+          {
+            "name": "Month 3: Weeks 9–12",
+            "description": "Support around first trimester milestones, screening tests, emotional shifts, and transitioning into the second trimester."
+          },
+          {
+            "name": "Month 4: Weeks 13–16",
+            "description": "For discussions around energy returning, body changes, nutrition, and growing confidence."
+          },
+          {
+            "name": "Month 5: Weeks 17–20",
+            "description": "Share experiences around anatomy scans, feeling baby movements, and emotional bonding."
+          },
+          {
+            "name": "Month 6: Weeks 21–24",
+            "description": "A space for managing physical changes, sleep issues, work-life balance, and preparation thoughts."
+          },
+          {
+            "name": "Month 7: Weeks 25–28",
+            "description": "Support for third-trimester planning, glucose tests, movement concerns, and mental preparedness."
+          },
+          {
+            "name": "Month 8: Weeks 29–32",
+            "description": "Conversations around discomfort, nesting instincts, hospital prep, and emotional reassurance."
+          },
+          {
+            "name": "Month 9: Weeks 33–40",
+            "description": "For labor preparation, birth plan discussions, anxiety, excitement, and sharing “any day now” feelings."
+          }
+        ]
       },
       {
-        "name": "TODO: Group name",
-        "description": "TODO: Who this group is for, in one sentence.",
-        "inviteUrl": "TODO: https://chat.whatsapp.com/... invite link",
-        "sample": true
+        "heading": "Recovery & emotional support",
+        "groups": [
+          {
+            "name": "Postpartum physical recovery",
+            "description": "A gentle space to discuss physical recovery after vaginal birth or C-section, fatigue, pain, and realistic healing timelines.",
+            "approval": true
+          },
+          {
+            "name": "Mental health support: prenatal",
+            "description": "A safe, non-judgmental space to talk about anxiety, fears, overwhelm, and emotional changes during pregnancy.",
+            "approval": true
+          },
+          {
+            "name": "Mental health support: postnatal",
+            "description": "For postpartum blues, emotional shifts, identity changes, and mental health conversations—peer support only, with compassion at the core.",
+            "approval": true
+          },
+          {
+            "name": "Breastfeeding support",
+            "tagline": "A supportive space for all feeding journeys.",
+            "description": "Whether you're breastfeeding, pumping, combo feeding, or exploring formula, this group is for sharing experiences, asking questions, and finding encouragement—without pressure or judgment.",
+            "approval": true
+          }
+        ]
+      },
+      {
+        "heading": "Childcare, by age",
+        "groups": [
+          {
+            "name": "Childcare: 0–3 months",
+            "tagline": "Newborn care & survival mode.",
+            "description": "Feeding, sleep deprivation, routines, recovery, and reassurance for the earliest months."
+          },
+          {
+            "name": "Childcare: 3–6 months",
+            "tagline": "Growing babies & growing confidence.",
+            "description": "Sleep changes, developmental milestones, feeding transitions, and parental adjustments."
+          },
+          {
+            "name": "Childcare: 6–9 months",
+            "tagline": "For babies in the curious, active stage.",
+            "description": "A supportive space to share experiences around feeding transitions, sleep changes, mobility milestones, teething, routines, and developmental growth during months 6–9."
+          },
+          {
+            "name": "Childcare: 9–12 months",
+            "tagline": "Active babies & big milestones.",
+            "description": "Crawling, standing, solids, routines, and managing increasing curiosity."
+          },
+          {
+            "name": "Childcare: 1–2 years",
+            "tagline": "Toddlers begin.",
+            "description": "Walking, first words, tantrums, discipline styles, and emotional development."
+          },
+          {
+            "name": "Childcare: 2–3 years",
+            "tagline": "Big feelings & independence.",
+            "description": "Potty training, boundaries, communication, and balancing patience with structure."
+          },
+          {
+            "name": "Childcare: 3–4 years",
+            "tagline": "Preschool years.",
+            "description": "Social skills, learning, routines, and emotional regulation."
+          },
+          {
+            "name": "Childcare: 4–5 years",
+            "tagline": "Preparing for school.",
+            "description": "Confidence building, learning readiness, routines, and emotional growth."
+          },
+          {
+            "name": "Childcare: 5–6 years",
+            "tagline": "Early school-age support.",
+            "description": "School transitions, learning styles, emotional resilience, and parenting challenges."
+          }
+        ]
+      },
+      {
+        "heading": "Local & spiritual",
+        "groups": [
+          {
+            "name": "Indian moms in Boston",
+            "description": "TODO: One sentence on what this group is for."
+          },
+          {
+            "name": "Prayers during pregnancy",
+            "description": "TODO: One sentence on what this group is for."
+          }
+        ]
       }
     ],
     "testimonials": {
       "heading": "What members say",
       "items": [
         {
-          "quote": "TODO: A real member's words, shared with their permission.",
-          "name": "TODO: Initials",
-          "context": "TODO: Optional context, e.g. 'Mom of a 4-month-old'",
-          "sample": true
-        },
-        {
-          "quote": "TODO: A real member's words, shared with their permission.",
-          "name": "TODO: Initials",
-          "context": "",
-          "sample": true
-        },
-        {
-          "quote": "TODO: A real member's words, shared with their permission.",
-          "name": "TODO: Initials",
-          "context": "",
-          "sample": true
+          "quote": "Thanks everyone for participating in this conversation. I am glad we have this group to discuss our nursing related issues.",
+          "name": "Breastfeeding support group",
+          "context": ""
         }
       ]
     }

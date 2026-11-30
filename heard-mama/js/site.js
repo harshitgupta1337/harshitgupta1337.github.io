@@ -101,34 +101,50 @@
   }
 
   function renderCommunity(c, links) {
-    const groups = c.groups || [];
     const tm = c.testimonials || { items: [] };
+    const joinLabel = c.joinLabel || 'Join';
+    const groupCard = (g) =>
+      h('li', { class: 'card group' },
+        g.approval || g.sample
+          ? h('p', { class: 'group-flags' },
+              g.approval ? h('span', { class: 'approval-tag' }, c.approvalLabel || 'Admin approval') : null,
+              placeholderTag(g))
+          : null,
+        h('h4', {}, t(g.name)),
+        g.tagline || g.description
+          ? h('p', { class: 'blurb' }, g.tagline ? [h('strong', {}, t(g.tagline)), ' '] : null, t(g.description || ''))
+          : null,
+        // Only groups with their own invite link get a Join button; the rest are joined through the community.
+        'inviteUrl' in g
+          ? h('div', { class: 'group-action' }, (() => {
+              const btn = cta(g.inviteUrl, joinLabel);
+              if (btn.tagName === 'A') btn.setAttribute('aria-label', `${joinLabel} ${g.name} on WhatsApp (opens in a new tab)`);
+              return btn;
+            })())
+          : null);
+
     $('#community-root').replaceChildren(
       pageHead(c),
       c.joinCommunity ? h('div', { class: 'cta-row' }, cta(links.communityUrl, c.joinCommunity.label)) : null,
-      h('p', { class: 'note' }, icon(CHAT_ICON), h('span', {}, t(c.botNote))),
+      c.botNote ? h('p', { class: 'note' }, icon(CHAT_ICON), h('span', {}, t(c.botNote))) : null,
 
       section('community-groups', c.groupsHeading,
-        h('ul', { class: 'group-list' }, groups.map((g) =>
-          h('li', { class: 'card group' },
-            placeholderTag(g),
-            h('h3', {}, t(g.name)),
-            h('p', { class: 'blurb' }, t(g.description)),
-            h('div', { class: 'group-action' }, (() => {
-              const b = cta(g.inviteUrl, c.joinLabel || 'Join');
-              if (b.tagName === 'A') b.setAttribute('aria-label', `${c.joinLabel || 'Join'} ${g.name} on WhatsApp (opens in a new tab)`);
-              return b;
-            })())))),
+        paras(c.groupsIntro),
+        (c.groupSections || []).map((sec, i) => h('section', { class: 'group-section', 'aria-labelledby': 'group-sec-' + i },
+          h('h3', { id: 'group-sec-' + i }, t(sec.heading)),
+          h('ul', { class: 'group-list' }, (sec.groups || []).map(groupCard)))),
+        c.groups && c.groups.length ? h('ul', { class: 'group-list' }, c.groups.map(groupCard)) : null,
         c.privacyNote ? h('p', { class: 'fine' }, c.privacyNote) : null),
 
-      section('community-testimonials', tm.heading,
-        h('ul', { class: 'testimonials' }, (tm.items || []).map((x) =>
-          h('li', { class: 'card testimonial' },
-            placeholderTag(x),
-            h('figure', {},
-              h('blockquote', {}, h('p', {}, t(x.quote))),
-              h('figcaption', {}, h('strong', {}, t(x.name)), x.context ? [h('br'), h('span', {}, t(x.context))] : null)))))));
-
+      (tm.items || []).length
+        ? section('community-testimonials', tm.heading,
+            h('ul', { class: 'testimonials' }, tm.items.map((x) =>
+              h('li', { class: 'card testimonial' },
+                placeholderTag(x),
+                h('figure', {},
+                  h('blockquote', {}, h('p', {}, t(x.quote))),
+                  h('figcaption', {}, '— ', h('strong', {}, t(x.name)), x.context ? [h('br'), h('span', {}, t(x.context))] : null))))))
+        : null);
   }
 
   function renderUpcoming(c, links) {
