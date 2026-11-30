@@ -92,7 +92,7 @@
     "eyebrow": "Mamas supporting mamas",
     "title": "WhatsApp Community",
     "intro": [
-      "TODO: A sentence or two about who the community is for and what happens in the groups."
+      "A warm, judgment-free WhatsApp community where Indian mothers in the U.S. support each other—from trying to conceive through pregnancy, postpartum and the early years of childhood. Find the groups for your stage and connect with mothers who are going through the same things you are."
     ],
     "joinCommunity": {
       "label": "Join the Heard, Mama WhatsApp community"
@@ -242,11 +242,11 @@
         "groups": [
           {
             "name": "Indian moms in Boston",
-            "description": "TODO: One sentence on what this group is for."
+            "description": "In-person catch-ups for Indian mothers in and around Boston—a chance to meet other moms, let the kids play together, and make friends close to home."
           },
           {
             "name": "Prayers during pregnancy",
-            "description": "TODO: One sentence on what this group is for."
+            "description": "Chanting and prayer together during pregnancy, to feel calm, grounded and spiritually uplifted along the way."
           }
         ]
       }
