@@ -164,6 +164,10 @@
           it.ctaLabel ? h('div', { class: 'cta-row' }, cta(links.feedbackUrl, it.ctaLabel, 'btn btn-outline')) : null)));
   }
 
+  function renderSearchIntro(c) {
+    fill('#search-intro', paras(c, 'lede why'));
+  }
+
   function renderSearchFeedback(c, links) {
     fill('#feedback-search', 
       h('h2', {}, t(c.heading)),
@@ -181,6 +185,8 @@
       renderHome(c.home, links);
       renderCommunity(c.community, links);
       renderUpcoming(c.upcoming, links);
+      window.HeardMamaLinks = links;   // read by js/app.js (e.g. "Share your experience" under reviews)
+      renderSearchIntro(c.search.intro);
       renderSearchFeedback(c.search.getInTouch, links);
     } catch (e) {
       const msg = () => h('div', { class: 'notice warn' }, h('p', {},

@@ -22,7 +22,41 @@
     "sample": true,
     "lat": 42.3698,
     "lng": -71.1776,
-    "area": "Watertown, MA"
+    "area": "Watertown, MA",
+    "prices": [
+      {
+        "service": "yoga",
+        "item": "Drop-in class",
+        "amount": 25,
+        "unit": "per class"
+      },
+      {
+        "service": "pilates",
+        "item": "Group mat class",
+        "amount": 30,
+        "unit": "per class"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Gentle, welcoming classes. I felt stronger every week.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 4,
+        "text": "Instructors really understood pregnancy changes.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      },
+      {
+        "rating": 5,
+        "text": "A calm space and lovely community of moms.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      }
+    ]
   },
   {
     "id": "sample-002",
@@ -46,7 +80,54 @@
     "sample": true,
     "lat": 42.3769,
     "lng": -71.1071,
-    "area": "Cambridge, MA"
+    "area": "Cambridge, MA",
+    "prices": [
+      {
+        "service": "pilates",
+        "item": "Group mat class",
+        "amount": 40,
+        "unit": "per class"
+      },
+      {
+        "service": "pilates",
+        "item": "Private session",
+        "amount": 135,
+        "unit": "per session"
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 3,
+        "text": "Instructors really understood pregnancy changes.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      },
+      {
+        "rating": 5,
+        "text": "A calm space and lovely community of moms.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      },
+      {
+        "rating": 4,
+        "text": "Scheduling was a bit tricky, but worth it.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      },
+      {
+        "rating": 4,
+        "text": "Gentle, welcoming classes. I felt stronger every week.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      },
+      {
+        "rating": 5,
+        "text": "Instructors really understood pregnancy changes.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      }
+    ]
   },
   {
     "id": "sample-003",
@@ -81,7 +162,35 @@
         "VT",
         "ME"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "fitness",
+        "item": "Group session",
+        "amount": 20,
+        "unit": "per session"
+      },
+      {
+        "service": "fitness",
+        "item": "Monthly membership",
+        "amount": 120,
+        "unit": "per month"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "A calm space and lovely community of moms.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      },
+      {
+        "rating": 5,
+        "text": "Scheduling was a bit tricky, but worth it.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      }
+    ]
   },
   {
     "id": "sample-004",
@@ -105,7 +214,21 @@
     "sample": true,
     "lat": 42.4154,
     "lng": -71.1591,
-    "area": "Arlington, MA"
+    "area": "Arlington, MA",
+    "prices": [
+      {
+        "service": "fitness",
+        "item": "Group session",
+        "amount": 15,
+        "unit": "per session"
+      },
+      {
+        "service": "fitness",
+        "item": "Monthly membership",
+        "amount": 85,
+        "unit": "per month"
+      }
+    ]
   },
   {
     "id": "sample-005",
@@ -131,7 +254,45 @@
     "sample": true,
     "lat": 42.3362,
     "lng": -71.1264,
-    "area": "Brookline, MA"
+    "area": "Brookline, MA",
+    "prices": [
+      {
+        "service": "pelvic_floor",
+        "item": "Initial evaluation",
+        "amount": 180
+      },
+      {
+        "service": "physio_chiro",
+        "item": "First visit",
+        "amount": 150
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Thorough first visit and a clear plan for recovery.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      },
+      {
+        "rating": 3,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      },
+      {
+        "rating": 5,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 4,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      }
+    ]
   },
   {
     "id": "sample-006",
@@ -156,7 +317,29 @@
     "sample": true,
     "lat": 42.3506,
     "lng": -71.1272,
-    "area": "Allston, Boston, MA"
+    "area": "Allston, Boston, MA",
+    "prices": [
+      {
+        "service": "pelvic_floor",
+        "item": "Initial evaluation",
+        "amount": 180
+      },
+      {
+        "service": "pelvic_floor",
+        "item": "Follow-up visit",
+        "amount": 140,
+        "unit": "per visit"
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      }
+    ]
   },
   {
     "id": "sample-007",
@@ -180,7 +363,58 @@
     "sample": true,
     "lat": 42.3514,
     "lng": -71.0771,
-    "area": "Back Bay, Boston, MA"
+    "area": "Back Bay, Boston, MA",
+    "prices": [
+      {
+        "service": "physio_chiro",
+        "item": "First visit",
+        "amount": 150
+      },
+      {
+        "service": "physio_chiro",
+        "item": "Follow-up visit",
+        "amount": 85,
+        "unit": "per visit"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 2,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 5,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 5,
+        "text": "Thorough first visit and a clear plan for recovery.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 4,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 5,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      },
+      {
+        "rating": 3,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      }
+    ]
   },
   {
     "id": "sample-008",
@@ -204,7 +438,40 @@
     "sample": true,
     "lat": 42.525,
     "lng": -70.8954,
-    "area": "Salem, MA"
+    "area": "Salem, MA",
+    "prices": [
+      {
+        "service": "physio_chiro",
+        "item": "First visit",
+        "amount": 150
+      },
+      {
+        "service": "physio_chiro",
+        "item": "Follow-up visit",
+        "amount": 85,
+        "unit": "per visit"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 5,
+        "text": "Thorough first visit and a clear plan for recovery.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 3,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      }
+    ]
   },
   {
     "id": "sample-009",
@@ -234,7 +501,37 @@
       "states": [
         "MA"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "childbirth_ed",
+        "item": "Childbirth course",
+        "amount": 75,
+        "upTo": 250,
+        "unit": "per course"
+      }
+    ],
+    "slidingScale": true,
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Made us feel prepared and calm for the birth.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 4,
+        "text": "Kind, knowledgeable and always available.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 4,
+        "text": "Practical tips that helped in the first weeks.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      }
+    ]
   },
   {
     "id": "sample-010",
@@ -257,7 +554,48 @@
     "website": "https://example.com/stonebridge-birth-education",
     "lastVerified": "2026-11-02",
     "sample": true,
-    "virtual": {}
+    "virtual": {},
+    "prices": [
+      {
+        "service": "childbirth_ed",
+        "item": "Childbirth course",
+        "amount": 175,
+        "unit": "per course"
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Kind, knowledgeable and always available.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 2,
+        "text": "Practical tips that helped in the first weeks.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      },
+      {
+        "rating": 5,
+        "text": "Great support, a little pricey for us.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      },
+      {
+        "rating": 5,
+        "text": "Made us feel prepared and calm for the birth.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      },
+      {
+        "rating": 4,
+        "text": "Kind, knowledgeable and always available.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      }
+    ]
   },
   {
     "id": "sample-011",
@@ -285,7 +623,35 @@
     "area": "Newton, MA",
     "homeVisit": {
       "radiusMiles": 12
-    }
+    },
+    "prices": [
+      {
+        "service": "doula",
+        "item": "Birth doula package",
+        "amount": 2520,
+        "unit": "per birth"
+      },
+      {
+        "service": "doula",
+        "item": "Postpartum doula",
+        "amount": 55,
+        "unit": "per hour"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Practical tips that helped in the first weeks.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      },
+      {
+        "rating": 4,
+        "text": "Great support, a little pricey for us.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      }
+    ]
   },
   {
     "id": "sample-012",
@@ -314,7 +680,21 @@
     "area": "Jamaica Plain, Boston, MA",
     "homeVisit": {
       "radiusMiles": 15
-    }
+    },
+    "prices": [
+      {
+        "service": "doula",
+        "item": "Birth doula package",
+        "amount": 2520,
+        "unit": "per birth"
+      },
+      {
+        "service": "doula",
+        "item": "Postpartum doula",
+        "amount": 55,
+        "unit": "per hour"
+      }
+    ]
   },
   {
     "id": "sample-013",
@@ -348,7 +728,50 @@
       "states": [
         "MA"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "doula",
+        "item": "Birth doula package",
+        "amount": 540,
+        "upTo": 1800,
+        "unit": "per birth"
+      },
+      {
+        "service": "childbirth_ed",
+        "item": "Childbirth course",
+        "amount": 75,
+        "upTo": 250,
+        "unit": "per course"
+      }
+    ],
+    "slidingScale": true,
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "Made us feel prepared and calm for the birth.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      },
+      {
+        "rating": 5,
+        "text": "Kind, knowledgeable and always available.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      },
+      {
+        "rating": 2,
+        "text": "Practical tips that helped in the first weeks.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      },
+      {
+        "rating": 5,
+        "text": "Great support, a little pricey for us.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      }
+    ]
   },
   {
     "id": "sample-014",
@@ -378,7 +801,29 @@
       "states": [
         "MA"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "nutrition",
+        "item": "Initial consult",
+        "amount": 150
+      },
+      {
+        "service": "nutrition",
+        "item": "Follow-up",
+        "amount": 90,
+        "unit": "per visit"
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      }
+    ]
   },
   {
     "id": "sample-015",
@@ -409,7 +854,58 @@
         "VT",
         "ME"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "nutrition",
+        "item": "Initial consult",
+        "amount": 150
+      },
+      {
+        "service": "nutrition",
+        "item": "Follow-up",
+        "amount": 90,
+        "unit": "per visit"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      },
+      {
+        "rating": 3,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 5,
+        "text": "Thorough first visit and a clear plan for recovery.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 4,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 4,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 5,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      }
+    ]
   },
   {
     "id": "sample-016",
@@ -440,7 +936,35 @@
       "states": [
         "MA"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "therapy",
+        "item": "Therapy session, 50 min",
+        "amount": 160,
+        "unit": "per session"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "Good support, though evening slots fill up fast.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 4,
+        "text": "I felt heard from the very first session.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 5,
+        "text": "Warm, non-judgmental and easy to talk to.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      }
+    ]
   },
   {
     "id": "sample-017",
@@ -466,7 +990,37 @@
       "states": [
         "MA"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "therapy",
+        "item": "Therapy session, 50 min",
+        "amount": 50,
+        "upTo": 160,
+        "unit": "per session"
+      }
+    ],
+    "slidingScale": true,
+    "reviews": [
+      {
+        "rating": 2,
+        "text": "I felt heard from the very first session.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 5,
+        "text": "Warm, non-judgmental and easy to talk to.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 5,
+        "text": "Helped me through a really hard few months.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      }
+    ]
   },
   {
     "id": "sample-018",
@@ -491,7 +1045,47 @@
     "sample": true,
     "lat": 42.2821,
     "lng": -71.2331,
-    "area": "Needham, MA"
+    "area": "Needham, MA",
+    "prices": [
+      {
+        "service": "dentist",
+        "item": "Cleaning & exam",
+        "amount": 180
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 5,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 3,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      },
+      {
+        "rating": 5,
+        "text": "Thorough first visit and a clear plan for recovery.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      },
+      {
+        "rating": 4,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      }
+    ]
   },
   {
     "id": "sample-019",
@@ -516,7 +1110,28 @@
     "sample": true,
     "lat": 42.2584,
     "lng": -71.001,
-    "area": "Quincy, MA"
+    "area": "Quincy, MA",
+    "prices": [
+      {
+        "service": "dentist",
+        "item": "Cleaning & exam",
+        "amount": 180
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 4,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      }
+    ]
   },
   {
     "id": "sample-020",
@@ -547,7 +1162,15 @@
         "VT",
         "ME"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "insurance",
+        "item": "Benefits review",
+        "amount": 0
+      }
+    ],
+    "freeConsult": true
   },
   {
     "id": "sample-021",
@@ -571,7 +1194,41 @@
     "sample": true,
     "lat": 42.3981,
     "lng": -71.1815,
-    "area": "Belmont, MA"
+    "area": "Belmont, MA",
+    "prices": [
+      {
+        "service": "childcare",
+        "item": "Full-time infant care",
+        "amount": 3360,
+        "unit": "per month"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Clear answers and saved us a lot of stress.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      },
+      {
+        "rating": 4,
+        "text": "Very responsive and easy to work with.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      },
+      {
+        "rating": 5,
+        "text": "Helped us plan the return to work step by step.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      },
+      {
+        "rating": 3,
+        "text": "Useful, but took a while to get started.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      }
+    ]
   },
   {
     "id": "sample-022",
@@ -596,7 +1253,24 @@
     "sample": true,
     "lat": 42.2961,
     "lng": -71.0741,
-    "area": "Dorchester, Boston, MA"
+    "area": "Dorchester, Boston, MA",
+    "prices": [
+      {
+        "service": "childcare",
+        "item": "Full-time infant care",
+        "amount": 2400,
+        "unit": "per month"
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 3,
+        "text": "Very responsive and easy to work with.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      }
+    ]
   },
   {
     "id": "sample-023",
@@ -620,7 +1294,53 @@
     "sample": true,
     "lat": 42.4573,
     "lng": -71.061,
-    "area": "Melrose, MA"
+    "area": "Melrose, MA",
+    "prices": [
+      {
+        "service": "childcare",
+        "item": "Full-time infant care",
+        "amount": 2400,
+        "unit": "per month"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "Helped us plan the return to work step by step.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      },
+      {
+        "rating": 5,
+        "text": "Useful, but took a while to get started.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      },
+      {
+        "rating": 2,
+        "text": "Clear answers and saved us a lot of stress.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 5,
+        "text": "Very responsive and easy to work with.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 5,
+        "text": "Helped us plan the return to work step by step.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 4,
+        "text": "Useful, but took a while to get started.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      }
+    ]
   },
   {
     "id": "sample-024",
@@ -658,7 +1378,39 @@
         "VT",
         "ME"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "lactation",
+        "item": "Home visit",
+        "amount": 175
+      },
+      {
+        "service": "lactation",
+        "item": "Virtual consult",
+        "amount": 95
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Great support, a little pricey for us.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      },
+      {
+        "rating": 5,
+        "text": "Made us feel prepared and calm for the birth.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 4,
+        "text": "Kind, knowledgeable and always available.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      }
+    ]
   },
   {
     "id": "sample-025",
@@ -683,7 +1435,39 @@
     "sample": true,
     "lat": 42.2749,
     "lng": -71.4162,
-    "area": "Framingham, MA"
+    "area": "Framingham, MA",
+    "prices": [
+      {
+        "service": "lactation",
+        "item": "Home visit",
+        "amount": 175
+      },
+      {
+        "service": "lactation",
+        "item": "Virtual consult",
+        "amount": 95
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Made us feel prepared and calm for the birth.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 3,
+        "text": "Kind, knowledgeable and always available.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 5,
+        "text": "Practical tips that helped in the first weeks.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      }
+    ]
   },
   {
     "id": "sample-026",
@@ -707,7 +1491,47 @@
     "sample": true,
     "lat": 42.3765,
     "lng": -71.2382,
-    "area": "Waltham, MA"
+    "area": "Waltham, MA",
+    "prices": [
+      {
+        "service": "massage",
+        "item": "Prenatal massage, 60 min",
+        "amount": 110
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "Instructors really understood pregnancy changes.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 4,
+        "text": "A calm space and lovely community of moms.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 5,
+        "text": "Scheduling was a bit tricky, but worth it.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 2,
+        "text": "Gentle, welcoming classes. I felt stronger every week.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      },
+      {
+        "rating": 5,
+        "text": "Instructors really understood pregnancy changes.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      }
+    ]
   },
   {
     "id": "sample-027",
@@ -735,7 +1559,28 @@
     "area": "Somerville, MA",
     "homeVisit": {
       "radiusMiles": 8
-    }
+    },
+    "prices": [
+      {
+        "service": "massage",
+        "item": "Prenatal massage, 60 min",
+        "amount": 155
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 2,
+        "text": "A calm space and lovely community of moms.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 5,
+        "text": "Scheduling was a bit tricky, but worth it.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      }
+    ]
   },
   {
     "id": "sample-028",
@@ -761,7 +1606,14 @@
     "lat": 42.3065,
     "lng": -71.1079,
     "area": "Jamaica Plain, Boston, MA",
-    "virtual": {}
+    "virtual": {},
+    "prices": [
+      {
+        "service": "support_groups",
+        "item": "Weekly group",
+        "amount": 0
+      }
+    ]
   },
   {
     "id": "sample-029",
@@ -785,7 +1637,40 @@
     "sample": true,
     "lat": 42.4441,
     "lng": -71.2251,
-    "area": "Lexington, MA"
+    "area": "Lexington, MA",
+    "prices": [
+      {
+        "service": "support_groups",
+        "item": "Weekly group",
+        "amount": 0
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "I felt heard from the very first session.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      },
+      {
+        "rating": 4,
+        "text": "Warm, non-judgmental and easy to talk to.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      },
+      {
+        "rating": 4,
+        "text": "Helped me through a really hard few months.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      },
+      {
+        "rating": 5,
+        "text": "Good support, though evening slots fill up fast.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      }
+    ]
   },
   {
     "id": "sample-030",
@@ -807,7 +1692,23 @@
     "website": "https://example.com/evening-light-sleep-consulting",
     "lastVerified": "2026-11-04",
     "sample": true,
-    "virtual": {}
+    "virtual": {},
+    "prices": [
+      {
+        "service": "sleep",
+        "item": "Sleep plan package",
+        "amount": 350
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Kind, knowledgeable and always available.",
+        "author": "Sample reviewer",
+        "date": "2026-03"
+      }
+    ]
   },
   {
     "id": "sample-031",
@@ -842,7 +1743,52 @@
         "NH",
         "RI"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "sleep",
+        "item": "Sleep plan package",
+        "amount": 490
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Practical tips that helped in the first weeks.",
+        "author": "Sample reviewer",
+        "date": "2026-04"
+      },
+      {
+        "rating": 4,
+        "text": "Great support, a little pricey for us.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      },
+      {
+        "rating": 5,
+        "text": "Made us feel prepared and calm for the birth.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      },
+      {
+        "rating": 3,
+        "text": "Kind, knowledgeable and always available.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 5,
+        "text": "Practical tips that helped in the first weeks.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 4,
+        "text": "Great support, a little pricey for us.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      }
+    ]
   },
   {
     "id": "sample-032",
@@ -864,7 +1810,35 @@
     "website": "https://example.com/return-ready-coaching",
     "lastVerified": "2026-11-06",
     "sample": true,
-    "virtual": {}
+    "virtual": {},
+    "prices": [
+      {
+        "service": "return_to_work",
+        "item": "Coaching session",
+        "amount": 120,
+        "unit": "per session"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 3,
+        "text": "Useful, but took a while to get started.",
+        "author": "Sample reviewer",
+        "date": "2026-05"
+      },
+      {
+        "rating": 5,
+        "text": "Clear answers and saved us a lot of stress.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      },
+      {
+        "rating": 4,
+        "text": "Very responsive and easy to work with.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      }
+    ]
   },
   {
     "id": "sample-033",
@@ -894,7 +1868,35 @@
       "states": [
         "MA"
       ]
-    }
+    },
+    "prices": [
+      {
+        "service": "return_to_work",
+        "item": "Coaching session",
+        "amount": 120,
+        "unit": "per session"
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 4,
+        "text": "Clear answers and saved us a lot of stress.",
+        "author": "Sample reviewer",
+        "date": "2026-06"
+      },
+      {
+        "rating": 5,
+        "text": "Very responsive and easy to work with.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 2,
+        "text": "Helped us plan the return to work step by step.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      }
+    ]
   },
   {
     "id": "sample-034",
@@ -919,7 +1921,47 @@
     "sample": true,
     "lat": 42.3725,
     "lng": -71.1045,
-    "area": "Cambridge, MA"
+    "area": "Cambridge, MA",
+    "prices": [
+      {
+        "service": "sexual_repro",
+        "item": "Consultation",
+        "amount": 120
+      }
+    ],
+    "freeConsult": true,
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-07"
+      },
+      {
+        "rating": 5,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 4,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      },
+      {
+        "rating": 5,
+        "text": "Thorough first visit and a clear plan for recovery.",
+        "author": "Sample reviewer",
+        "date": "2026-01"
+      },
+      {
+        "rating": 3,
+        "text": "Finally someone who listened to my concerns.",
+        "author": "Sample reviewer",
+        "date": "2026-02"
+      }
+    ]
   },
   {
     "id": "sample-035",
@@ -943,6 +1985,27 @@
     "sample": true,
     "lat": 42.3403,
     "lng": -71.2066,
-    "area": "Newton, MA"
+    "area": "Newton, MA",
+    "prices": [
+      {
+        "service": "sexual_repro",
+        "item": "Consultation",
+        "amount": 120
+      }
+    ],
+    "reviews": [
+      {
+        "rating": 5,
+        "text": "Helpful, practical advice I could actually follow.",
+        "author": "Sample reviewer",
+        "date": "2026-08"
+      },
+      {
+        "rating": 3,
+        "text": "Long wait for an appointment, but very good care.",
+        "author": "Sample reviewer",
+        "date": "2026-09"
+      }
+    ]
   }
 ]

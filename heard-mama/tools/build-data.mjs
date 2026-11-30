@@ -46,6 +46,40 @@ const providers = src.map((p) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.lastVerified || '')) err('lastVerified must be YYYY-MM-DD');
 
   const rec = { ...p };
+
+  // Prices: [{ item, amount, upTo?, unit?, service? }] in US dollars. amount 0 means free.
+  if (p.prices !== undefined) {
+    if (!Array.isArray(p.prices)) err('prices must be a list');
+    for (const [i, x] of (Array.isArray(p.prices) ? p.prices : []).entries()) {
+      const at = `prices[${i}]`;
+      if (!x.item) err(`${at}: item required`);
+      if (!(Number.isFinite(x.amount) && x.amount >= 0)) err(`${at}: amount must be a number >= 0`);
+      if (x.upTo !== undefined && !(Number.isFinite(x.upTo) && x.upTo >= x.amount)) err(`${at}: upTo must be >= amount`);
+      if (x.service && !(p.services || []).includes(x.service)) err(`${at}: service "${x.service}" is not one of this provider's services`);
+    }
+  }
+
+  // Reviews: [{ rating 1-5, text, author?, date? (YYYY-MM) }]. The rating and count shown on the site
+  // are worked out from these, so they always match the reviews people can read.
+  if (p.reviews !== undefined) {
+    if (!Array.isArray(p.reviews)) err('reviews must be a list');
+    for (const [i, r] of (Array.isArray(p.reviews) ? p.reviews : []).entries()) {
+      const at = `reviews[${i}]`;
+      if (!(Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5)) err(`${at}: rating must be a whole number 1-5`);
+      if (!r.text) err(`${at}: text required`);
+      if (r.date && !/^\d{4}-\d{2}(-\d{2})?$/.test(r.date)) err(`${at}: date must be YYYY-MM or YYYY-MM-DD`);
+    }
+  }
+  const revs = Array.isArray(p.reviews) ? p.reviews : [];
+  rec.reviewCount = revs.length;
+  rec.rating = revs.length ? Math.round((revs.reduce((t, r) => t + r.rating, 0) / revs.length) * 10) / 10 : null;
+
+  // Price level for the filter: Free = 0, $ = 1, $$ = 2, $$$ = 3, otherwise unknown.
+  rec.priceLevel = { Free: 0, $: 1, $$: 2, $$$: 3 }[p.cost] ?? null;
+  for (const f of ['slidingScale', 'freeConsult']) if (p[f] !== undefined && typeof p[f] !== 'boolean') err(`${f} must be true or false`);
+  rec.slidingScale = p.slidingScale ?? p.cost === 'Sliding scale';
+  rec.freeConsult = p.freeConsult ?? p.cost === 'Free consult';
+
   if (p.homeVisit) {
     // Either list ZIPs yourself (homeVisit.zips) or give radiusMiles and we expand it.
     let list = p.homeVisit.zips;

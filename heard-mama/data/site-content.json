@@ -262,6 +262,9 @@
     }
   },
   "search": {
+    "intro": [
+      "Every mother's needs are different, and the right care should fit yours. This is where you compare providers side by side—by service, distance, price, ratings and reviews from other mothers—and zero in on the care that feels right for you."
+    ],
     "getInTouch": {
       "heading": "Get in touch!",
       "body": "Couldn't find what you were looking for? Tell us what you needed and roughly where. It helps us decide what to add next.",

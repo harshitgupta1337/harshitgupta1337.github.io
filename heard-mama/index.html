@@ -51,6 +51,7 @@
           <div class="intro">
             <p class="eyebrow">Search your care</p>
             <h1>Find care that <em>hears</em> you.</h1>
+            <div id="search-intro"></div>
             <p class="lede">Answer two quick questions, then enter your ZIP code or use your location. What you choose and type stays on your device.</p>
           </div>
 
@@ -72,12 +73,37 @@
               <p class="step-hint">Choose one or more services.</p>
               <div id="services" role="group" aria-labelledby="q-what"></div>
 
-              <div class="filters">
-                <button type="button" class="chip" id="f-insurance" aria-pressed="false">Takes insurance</button>
-                <label class="select-wrap">
-                  <span class="visually-hidden">Language</span>
-                  <select id="f-language"><option value="">Any language</option></select>
-                </label>
+              <div class="filters" role="group" aria-labelledby="refine-label">
+                <p class="filters-label" id="refine-label">Narrow it down</p>
+                <div class="chips">
+                  <button type="button" class="chip" id="f-insurance" aria-pressed="false">Takes insurance</button>
+                  <button type="button" class="chip" id="f-sliding" aria-pressed="false">Sliding scale</button>
+                  <button type="button" class="chip" id="f-consult" aria-pressed="false">Free consultation</button>
+                </div>
+                <div class="selects">
+                  <label class="select-wrap">
+                    <span class="visually-hidden">Minimum rating</span>
+                    <select id="f-rating">
+                      <option value="0">Any rating</option>
+                      <option value="3">3+ stars</option>
+                      <option value="4">4+ stars</option>
+                      <option value="4.5">4.5+ stars</option>
+                    </select>
+                  </label>
+                  <label class="select-wrap">
+                    <span class="visually-hidden">Price level</span>
+                    <select id="f-price">
+                      <option value="">Any price</option>
+                      <option value="0">Free</option>
+                      <option value="1">$ or less</option>
+                      <option value="2">$$ or less</option>
+                    </select>
+                  </label>
+                  <label class="select-wrap">
+                    <span class="visually-hidden">Language</span>
+                    <select id="f-language"><option value="">Any language</option></select>
+                  </label>
+                </div>
               </div>
 
               <button type="button" class="btn btn-secondary" id="see-results">See results ↓</button>
@@ -113,10 +139,27 @@
               </button>
             </div>
           </div>
-          <p class="tab-help" id="tab-help"></p>
+          <div class="results-tools">
+            <p class="tab-help" id="tab-help"></p>
+            <label class="sort">
+              <span>Sort by</span>
+              <span class="select-wrap"><select id="sort">
+                <option value="near">Nearest</option>
+                <option value="rating">Highest rated</option>
+                <option value="reviews">Most reviewed</option>
+                <option value="price">Lowest price</option>
+              </select></span>
+            </label>
+          </div>
 
           <div id="results" role="tabpanel" aria-labelledby="tab-map" tabindex="-1"></div>
           <p class="visually-hidden" id="live" aria-live="polite"></p>
+
+          <div class="compare-bar" id="compare-bar" hidden>
+            <span id="compare-count"></span>
+            <button type="button" class="btn btn-primary" id="compare-open" disabled>Compare</button>
+            <button type="button" class="link" id="compare-clear">Clear</button>
+          </div>
 
           <footer class="foot">
             <p><strong>Prototype.</strong> Every provider shown here is a fictional example. Real listings are added by hand and checked before they appear.</p>
@@ -139,6 +182,14 @@
   </main>
 
   <button type="button" class="view-toggle" id="view-toggle" aria-pressed="false">Show map</button>
+
+  <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-title">
+    <div class="compare-head">
+      <h2 id="compare-title">Compare side by side</h2>
+      <button type="button" class="btn btn-outline" id="compare-close">Close</button>
+    </div>
+    <div class="table-wrap"><table id="compare-table"></table></div>
+  </dialog>
 
   <script src="js/vendor/leaflet.js"></script>
   <script src="js/config.js"></script>

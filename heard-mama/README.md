@@ -9,7 +9,7 @@ The site has four tabs, each with its own link (hash routes, so the back button 
 |---|---|---|
 | Home | `#/home` (default) | Welcome, what Heard, Mama is, vision, origin story, a featured quote, contact |
 | WhatsApp Community | `#/community` | The WhatsApp groups with Join buttons, and testimonials |
-| Search Your Care | `#/search` | The ZIP / location search and map: answer "Who are you?" and "What are you looking for?", then enter a ZIP to see matching providers in a list that follows the map |
+| Search Your Care | `#/search` | Answer "Who are you?" and "What are you looking for?", enter a ZIP, then narrow by insurance, sliding scale, free consultation, rating, price level and language; sort by distance, rating, reviews or price; read reviews and price lists on each card; and compare up to 4 providers side by side |
 | Upcoming | `#/upcoming` | Coming-soon features (Prenatal and Postpartum Care Planning) |
 
 ## Edit the page text and links
@@ -61,6 +61,10 @@ background tiles (see "Map tiles").
 | `phone`, `website` | `website` must start with `https://`. |
 | `lastVerified` | `YYYY-MM-DD`. Older than `staleAfterDays` (config) shows "May be out of date". |
 | `sample` | `true` shows a "Sample" tag. Remove it for real providers. |
+| `prices` | `[{ "item": "Drop-in class", "amount": 25, "unit": "per class", "service": "yoga" }]` in US dollars. `amount: 0` shows "Free"; add `"upTo": 60` for a range. `service` (optional) lets "Lowest price" sorting and comparison look at the services the visitor picked. |
+| `reviews` | `[{ "rating": 5, "text": "...", "author": "Priya S.", "date": "2026-09" }]`. The star rating and review count are worked out from these at build time, so they always match the reviews shown. Add only reviews people sent you with permission to publish (for example via the feedback form or the WhatsApp community). |
+| `slidingScale`, `freeConsult` | `true`/`false`; drive the "Sliding scale" and "Free consultation" filters. If left out they're taken from `cost` ("Sliding scale", "Free consult"). |
+| `cost` | `Free`, `$`, `$$` or `$$$` sets the price level used by the "Any price / $ or less / $$ or less" filter. Sliding-scale providers pass every price level. |
 
 To change services, categories or the stage bundles ("Expecting", "Newborn", ...), edit `data/services.json`.
 

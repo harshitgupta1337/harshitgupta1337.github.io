@@ -42,8 +42,11 @@
     anchor: null,            // [lat, lng] the visitor searched from
     zip: null, state: null,  // ZIP + US state of that point
     insurance: false, language: '',
+    minRating: 0, maxPriceLevel: null, sliding: false, freeConsult: false, sort: 'near',
+    compare: new Set(),      // provider ids picked for side-by-side comparison
     tab: 'map', activeId: null,
   };
+  const MAX_COMPARE = 4;
   const markers = {};        // provider id -> Leaflet marker
   let map, pins, youMarker;
 
@@ -165,6 +168,8 @@
     badge.hidden = n === 0; badge.textContent = `${n} selected`;
     $('#clear-services').hidden = n === 0;
     $('#f-insurance').setAttribute('aria-pressed', S.insurance);
+    $('#f-sliding').setAttribute('aria-pressed', S.sliding);
+    $('#f-consult').setAttribute('aria-pressed', S.freeConsult);
     syncNext();
   }
   // The picker sits above the ZIP step, so its button leads to the ZIP until a location is set.
@@ -220,7 +225,33 @@
   const passes = (p) =>
     (S.selected.size === 0 || p.services.some((s) => S.selected.has(s))) &&
     (!S.insurance || p.insurance) &&
-    (!S.language || (p.languages || []).includes(S.language));
+    (!S.language || (p.languages || []).includes(S.language)) &&
+    (!S.minRating || (p.reviewCount > 0 && p.rating >= S.minRating)) &&
+    // Sliding-scale providers adjust to what you can pay, so they pass any price level.
+    (S.maxPriceLevel == null || p.slidingScale || (p.priceLevel != null && p.priceLevel <= S.maxPriceLevel)) &&
+    (!S.sliding || p.slidingScale) &&
+    (!S.freeConsult || p.freeConsult);
+
+  /* ---------- sorting ---------- */
+  // Cheapest listed price, looking only at the services the visitor picked when the provider lists prices for them.
+  function lowestPrice(p) {
+    const all = p.prices || [];
+    const picked = all.filter((x) => x.service && S.selected.has(x.service));
+    const list = picked.length ? picked : all;
+    return list.length ? Math.min(...list.map((x) => x.amount)) : null;
+  }
+  const nullsLast = (a, b, dir) => (a == null && b == null ? 0 : a == null ? 1 : b == null ? -1 : dir * (a - b));
+  // 'near' keeps the original order (distance, or name for online). Other sorts fall back to that order on ties.
+  function sortList(list, fallback) {
+    const by = {
+      rating: (x, y) => nullsLast(x.p.rating, y.p.rating, -1) || y.p.reviewCount - x.p.reviewCount,
+      reviews: (x, y) => y.p.reviewCount - x.p.reviewCount || nullsLast(x.p.rating, y.p.rating, -1),
+      price: (x, y) => nullsLast(lowestPrice(x.p), lowestPrice(y.p), 1),
+    }[S.sort];
+    return list.sort((x, y) => (by ? by(x, y) : 0) || fallback(x, y));
+  }
+  const byDist = (x, y) => x.d - y.d;
+  const byName = (x, y) => x.p.name.localeCompare(y.p.name);
 
   function refresh() { updatePins(); updateLists(); }
 
@@ -235,16 +266,19 @@
     const c = map.getCenter(), anchor = S.anchor || [c.lat, c.lng], b = map.getBounds();
 
     const nearby = ok.filter((p) => p.modes.includes('in_person') && b.contains([p.lat, p.lng]))
-      .map((p) => ({ p, d: miles(anchor, [p.lat, p.lng]) })).sort((x, y) => x.d - y.d);
+      .map((p) => ({ p, d: miles(anchor, [p.lat, p.lng]) }));
+    sortList(nearby, byDist);
 
     const home = S.zip
       ? ok.filter((p) => p.homeZips && p.homeZips.includes(S.zip))
-          .map((p) => ({ p, d: miles(S.anchor, [p.lat, p.lng]) })).sort((x, y) => x.d - y.d)
+          .map((p) => ({ p, d: miles(S.anchor, [p.lat, p.lng]) }))
       : null;
+    if (home) sortList(home, byDist);
 
     const virt = ok.filter((p) => p.modes.includes('virtual'));
     const online = virt.filter((p) => !p.virtual.states || !S.state || p.virtual.states.includes(S.state))
-      .map((p) => ({ p })).sort((x, y) => x.p.name.localeCompare(y.p.name));
+      .map((p) => ({ p }));
+    sortList(online, byName);
 
     const anyNearAnchor = !S.anchor || ok.some((p) => p.modes.includes('in_person') && miles(S.anchor, [p.lat, p.lng]) <= 40);
     return { nearby, home, online, hiddenOnline: virt.length - online.length, anyNearAnchor };
@@ -305,6 +339,44 @@
     paintActive();
   }
 
+  /* ---------- ratings, prices, reviews ---------- */
+  const fmtMoney = (n) => '$' + n.toLocaleString('en-US');
+  function fmtPrice(x) {
+    if (x.amount === 0 && !x.upTo) return 'Free';
+    return (x.upTo ? `${fmtMoney(x.amount)}–${fmtMoney(x.upTo)}` : fmtMoney(x.amount)) + (x.unit ? ' ' + x.unit : '');
+  }
+  const stars = (r, cls = '') =>
+    h('span', { class: 'stars ' + cls, style: `--pct:${(r / 5) * 100}%`, 'aria-hidden': 'true' }, '★★★★★');
+  function ratingLine(p) {
+    if (!p.reviewCount) return h('p', { class: 'rating none' }, 'No reviews yet');
+    return h('p', { class: 'rating' },
+      stars(p.rating), h('strong', {}, p.rating.toFixed(1)),
+      h('span', { class: 'muted' }, ` (${plural(p.reviewCount, 'review', 'reviews')})`),
+      h('span', { class: 'visually-hidden' }, `, rated ${p.rating.toFixed(1)} out of 5`));
+  }
+  function priceList(p) {
+    if (!p.prices || !p.prices.length) return null;
+    return h('ul', { class: 'prices', 'aria-label': 'Prices' }, p.prices.map((x) =>
+      h('li', { class: x.service && S.selected.has(x.service) ? 'match' : null },
+        h('span', {}, x.item), h('strong', {}, fmtPrice(x)))));
+  }
+  function reviewList(p) {
+    if (!p.reviews || !p.reviews.length) return null;
+    const when = (d) => new Date(d.length === 7 ? d + '-01T00:00:00Z' : d + 'T00:00:00Z')
+      .toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const share = window.HeardMamaLinks && /^(https:\/\/|mailto:)/.test(window.HeardMamaLinks.feedbackUrl || '')
+      ? window.HeardMamaLinks.feedbackUrl : null;
+    return h('details', { class: 'reviews' },
+      h('summary', {}, `Read ${plural(p.reviews.length, 'review', 'reviews')}`),
+      h('ul', {}, [...p.reviews].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map((r) =>
+        h('li', {},
+          h('p', { class: 'rating' }, stars(r.rating, 'sm'), h('span', { class: 'visually-hidden' }, `${r.rating} out of 5. `)),
+          h('p', { class: 'review-text' }, r.text),
+          h('p', { class: 'review-by' }, '— ', r.author || 'Anonymous', r.date ? `, ${when(r.date)}` : '')))),
+      share ? h('p', { class: 'review-by' }, 'Been here? ',
+        h('a', { href: share, target: share.startsWith('https') ? '_blank' : null, rel: 'noopener noreferrer' }, 'Share your experience')) : null);
+  }
+
   function card(p, ctx) {
     const sample = p.sample ? h('span', { class: 'sample-tag' }, 'Sample') : null;
     const title = p.website
@@ -331,7 +403,9 @@
 
     const bits = [
       p.insurance ? h('span', { class: 'yes' }, 'Takes insurance') : null,
-      p.cost || null,
+      p.slidingScale ? h('span', { class: 'yes' }, 'Sliding scale') : null,
+      p.freeConsult ? h('span', { class: 'yes' }, 'Free consultation') : null,
+      p.cost && !['Sliding scale', 'Free consult'].includes(p.cost) ? p.cost : null,
       p.credentials || null,
       p.languages && p.languages.length ? p.languages.join(', ') : null,
     ].filter(Boolean);
@@ -347,17 +421,76 @@
       p.modes.includes('in_person') ? h('a', { href: mapsUrl(p), target: '_blank', rel: 'noopener noreferrer' }, 'Google Maps ↗') : null,
       p.phone ? h('a', { href: 'tel:' + p.phone.replace(/[^\d+]/g, '') }, 'Call ' + p.phone) : null,
       ctx.dist != null && !ctx.online && !ctx.home && markers[p.id]
-        ? h('button', { type: 'button', onclick: (e) => { e.stopPropagation(); focusOnMap(p.id); } }, 'Show on map') : null);
+        ? h('button', { type: 'button', onclick: (e) => { e.stopPropagation(); focusOnMap(p.id); } }, 'Show on map') : null,
+      h('button', { type: 'button', class: 'compare-btn', 'data-compare': p.id, 'aria-pressed': S.compare.has(p.id),
+        onclick: (e) => { e.stopPropagation(); toggleCompare(p.id); } }, S.compare.has(p.id) ? '✓ Comparing' : '+ Compare'));
 
     const el = h('article', { class: 'card', 'data-id': p.id },
-      sample, h('h3', {}, title), tags, meta, p.blurb ? h('p', { class: 'blurb' }, p.blurb) : null, facts, verified, actions);
+      sample, h('h3', {}, title), ratingLine(p), tags, meta, p.blurb ? h('p', { class: 'blurb' }, p.blurb) : null,
+      priceList(p), facts, reviewList(p), verified, actions);
 
     if (markers[p.id] && !ctx.online && !ctx.home) {
-      el.addEventListener('click', (e) => { if (!e.target.closest('a,button')) focusOnMap(p.id); });
+      el.addEventListener('click', (e) => { if (!e.target.closest('a,button,details')) focusOnMap(p.id); });
       el.addEventListener('mouseenter', () => hoverPin(p.id, true));
       el.addEventListener('mouseleave', () => hoverPin(p.id, false));
     }
     return el;
+  }
+
+  /* ---------- compare ---------- */
+  function toggleCompare(id) {
+    if (S.compare.has(id)) S.compare.delete(id);
+    else if (S.compare.size >= MAX_COMPARE) { $('#live').textContent = `You can compare up to ${MAX_COMPARE} providers. Remove one first.`; syncCompare(true); return; }
+    else S.compare.add(id);
+    syncCompare();
+  }
+  function syncCompare(full = false) {
+    document.querySelectorAll('[data-compare]').forEach((b) => {
+      const on = S.compare.has(b.dataset.compare);
+      b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Comparing' : '+ Compare';
+    });
+    const n = S.compare.size;
+    $('#compare-bar').hidden = n === 0;
+    $('#compare-count').textContent = full ? `Up to ${MAX_COMPARE} at a time` : `${plural(n, 'provider', 'providers')} selected`;
+    $('#compare-open').disabled = n < 2;
+    $('#compare-open').textContent = n < 2 ? 'Pick one more to compare' : `Compare ${n}`;
+    if ($('#compare-dialog').open) n ? renderCompare() : $('#compare-dialog').close();
+  }
+
+  const MODE_LABEL = { in_person: 'In person', home_visit: 'Comes to you', virtual: 'Online' };
+  function renderCompare() {
+    const ps = [...S.compare].map((id) => S.providers.find((p) => p.id === id)).filter(Boolean);
+    const yes = (v) => (v ? h('span', { class: 'yes' }, 'Yes') : h('span', { class: 'muted' }, 'No'));
+    const best = (vals, dir) => { const v = vals.filter((x) => x != null); return v.length > 1 ? (dir > 0 ? Math.max(...v) : Math.min(...v)) : null; };
+    const topRating = best(ps.map((p) => p.rating), 1);
+    // "Lowest price" only means something when everyone offers the same service, so compare those prices only.
+    const shared = ps.length ? ps[0].services.filter((sv) => ps.every((p) => p.services.includes(sv))) : [];
+    const sharedMin = (p) => { const xs = (p.prices || []).filter((x) => shared.includes(x.service)); return xs.length ? Math.min(...xs.map((x) => x.amount)) : null; };
+    const lows = ps.map(sharedMin), lowPrice = shared.length ? best(lows, -1) : null;
+    const rows = [
+      ['Rating', (p) => (p.reviewCount ? [stars(p.rating), ' ', h('strong', {}, p.rating.toFixed(1)), h('span', { class: 'muted' }, ` (${p.reviewCount})`),
+        p.rating === topRating ? h('span', { class: 'best' }, 'Highest rated') : null] : h('span', { class: 'muted' }, 'No reviews yet'))],
+      ['Services', (p) => p.services.map((s) => S.svcById[s].label).join(', ')],
+      ['Prices', (p, i) => [priceList(p) || h('span', { class: 'muted' }, 'Not listed'),
+        lowPrice != null && lows[i] === lowPrice ? h('span', { class: 'best' }, `Lowest price for ${S.svcById[shared[0]].label.toLowerCase()}`) : null]],
+      ['Price level', (p) => (p.priceLevel == null ? h('span', { class: 'muted' }, '—') : p.cost)],
+      ['Takes insurance', (p) => yes(p.insurance)],
+      ['Sliding scale', (p) => yes(p.slidingScale)],
+      ['Free consultation', (p) => yes(p.freeConsult)],
+      ['How you get care', (p) => p.modes.map((m) => MODE_LABEL[m]).join(', ')],
+      ['Distance', (p) => (p.modes.includes('in_person') && S.anchor ? fmtMiles(miles(S.anchor, [p.lat, p.lng])) : h('span', { class: 'muted' }, '—'))],
+      ['Area', (p) => p.area || (p.virtual && p.virtual.states ? 'Online: ' + p.virtual.states.join(', ') : 'Online')],
+      ['Languages', (p) => (p.languages || []).join(', ')],
+      ['Credentials', (p) => p.credentials || h('span', { class: 'muted' }, '—')],
+      ['Last verified', (p) => new Date(p.lastVerified + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })],
+      ['Contact', (p) => [p.website ? h('a', { href: p.website, target: '_blank', rel: 'noopener noreferrer' }, 'Website ↗') : null,
+        p.website && p.phone ? h('br') : null, p.phone ? h('a', { href: 'tel:' + p.phone.replace(/[^\d+]/g, '') }, p.phone) : null]],
+    ];
+    $('#compare-table').replaceChildren(
+      h('thead', {}, h('tr', {}, h('td', {}),
+        ps.map((p) => h('th', { scope: 'col' }, h('span', { class: 'cmp-name' }, p.name), p.sample ? h('span', { class: 'sample-tag' }, 'Sample') : null,
+          h('button', { type: 'button', class: 'link', onclick: () => toggleCompare(p.id) }, 'Remove', h('span', { class: 'visually-hidden' }, ' ' + p.name)))))),
+      h('tbody', {}, rows.map(([label, f]) => h('tr', {}, h('th', { scope: 'row' }, label), ps.map((p, i) => h('td', {}, f(p, i)))))));
   }
 
   /* ---------- list <-> map sync ---------- */
@@ -400,6 +533,15 @@
     $('#clear-services').addEventListener('click', () => { S.selected.clear(); S.stage = null; syncPicker(); refresh(); });
     $('#f-insurance').addEventListener('click', () => { S.insurance = !S.insurance; syncPicker(); refresh(); });
     $('#f-language').addEventListener('change', (e) => { S.language = e.target.value; refresh(); });
+    $('#f-rating').addEventListener('change', (e) => { S.minRating = +e.target.value; refresh(); });
+    $('#f-price').addEventListener('change', (e) => { S.maxPriceLevel = e.target.value === '' ? null : +e.target.value; refresh(); });
+    $('#f-sliding').addEventListener('click', () => { S.sliding = !S.sliding; syncPicker(); refresh(); });
+    $('#f-consult').addEventListener('click', () => { S.freeConsult = !S.freeConsult; syncPicker(); refresh(); });
+    $('#sort').addEventListener('change', (e) => { S.sort = e.target.value; updateLists(); });
+    $('#compare-open').addEventListener('click', () => { renderCompare(); $('#compare-dialog').showModal(); });
+    $('#compare-clear').addEventListener('click', () => { S.compare.clear(); syncCompare(); });
+    $('#compare-close').addEventListener('click', () => $('#compare-dialog').close());
+    $('#compare-dialog').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
     $('#see-results').addEventListener('click', () => {
       $('#picker').open = false;
       const behavior = reduceMotion ? 'auto' : 'smooth';
@@ -420,7 +562,7 @@
       });
     });
     window.addEventListener('resize', debounce(() => { if (document.body.dataset.route === 'search') map.invalidateSize(); }, 150));
-    syncPicker(); syncToggle();
+    syncPicker(); syncToggle(); syncCompare();
   }
 
   // The search lives on its own tab (see js/site.js). Load data and build the map the first time the tab
