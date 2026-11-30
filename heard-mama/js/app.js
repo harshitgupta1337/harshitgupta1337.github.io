@@ -1,4 +1,4 @@
-/* Heard Mama — static prototype.
+/* Heard, Mama — static prototype.
    Everything runs in the browser: ZIP lookup, location, filtering and the map.
    Nothing the visitor types or shares is sent anywhere. */
 (() => {

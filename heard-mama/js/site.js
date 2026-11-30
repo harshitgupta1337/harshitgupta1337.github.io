@@ -1,11 +1,11 @@
-/* Heard Mama — top-level tabs (hash routes) and the content pages.
+/* Heard, Mama — top-level tabs (hash routes) and the content pages.
    Routes: #/home (default), #/community, #/search, #/upcoming.
    Page copy comes from data/site-content.json so it can be edited without touching code. */
 (() => {
   'use strict';
 
   const $ = (sel, root = document) => root.querySelector(sel);
-  const SITE = 'Heard Mama';
+  const SITE = 'Heard, Mama';
   const ROUTES = {
     home: 'Care for mama, baby & family near you',
     community: 'WhatsApp Community',

@@ -1,4 +1,4 @@
-# Heard Mama
+# Heard, Mama
 
 A free, static site for pregnant and postpartum mothers and their families. No accounts, no backend,
 no data collection.
@@ -7,7 +7,7 @@ The site has four tabs, each with its own link (hash routes, so the back button 
 
 | Tab | URL | What's on it |
 |---|---|---|
-| Home | `#/home` (default) | Welcome, what Heard Mama is, vision, origin story, a featured quote, contact |
+| Home | `#/home` (default) | Welcome, what Heard, Mama is, vision, origin story, a featured quote, contact |
 | WhatsApp Community | `#/community` | The WhatsApp groups with Join buttons, and testimonials |
 | Search Your Care | `#/search` | The ZIP / location search and map: answer "Who are you?" and "What are you looking for?", then enter a ZIP to see matching providers in a list that follows the map |
 | Upcoming | `#/upcoming` | Coming-soon features (Prenatal and Postpartum Care Planning) |
