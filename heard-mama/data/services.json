@@ -16,7 +16,6 @@
     { "id": "physio_chiro",   "category": "clinical",  "label": "Physiotherapist / chiropractor" },
     { "id": "nutrition",      "category": "clinical",  "label": "Nutritionist & dietitian" },
     { "id": "dentist",        "category": "clinical",  "label": "Dentist" },
-    { "id": "sexual_repro",   "category": "clinical",  "label": "Sexual & reproductive health" },
 
     { "id": "therapy",        "category": "emotional", "label": "Mental health therapist" },
     { "id": "support_groups", "category": "emotional", "label": "Support groups" },
@@ -39,7 +38,7 @@
       "services": ["doula","lactation","sleep","therapy","support_groups","massage","nutrition","pelvic_floor"] },
     { "id": "recovering", "label": "Recovering",
       "hint": "6 weeks to 6 months",
-      "services": ["pelvic_floor","physio_chiro","fitness","yoga","pilates","sexual_repro","support_groups","sleep","therapy"] },
+      "services": ["pelvic_floor","physio_chiro","fitness","yoga","pilates","support_groups","sleep","therapy"] },
     { "id": "returning",  "label": "Back to work",
       "hint": "Planning the return",
       "services": ["return_to_work","childcare","insurance","sleep","therapy","support_groups"] }

@@ -109,10 +109,6 @@ p('Return Ready Coaching', ['return_to_work'], ['virtual'], null,
   { blurb: 'Plan your leave, your return date and your first month back.', cost: '$$' });
 p('Second Wind Career Coaching', ['return_to_work'], ['in_person','virtual'], 'backbay',
   { blurb: 'Career coaching and negotiation support for returning parents.', states: ['MA'], cost: '$$' });
-p('Whole Woman Health Collective', ['sexual_repro'], ['in_person'], 'cambridge',
-  { blurb: 'Postpartum check-ins, contraception and sexual health care.', insurance: true, credentials: 'WHNP', languages: ['English','Spanish'] });
-p('Greenway OB-GYN & Wellness', ['sexual_repro'], ['in_person'], 'newton',
-  { blurb: 'OB-GYN practice with postpartum and pelvic health visits.', insurance: true, verified: '2026-04-18' });
 
 writeFileSync(new URL('../data/providers.src.json', import.meta.url), JSON.stringify(out, null, 2) + '\n');
 console.log('wrote', out.length, 'sample providers');

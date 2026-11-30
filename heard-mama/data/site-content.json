@@ -8,8 +8,9 @@
   ],
   "links": {
     "communityUrl": "https://chat.whatsapp.com/LTE8w5U5BkVAWSOF14t0tZ",
-    "feedbackUrl": "TODO: form link (https://...) or mailto:you@example.org for 'Get in touch!' and 'Tell us what you'd want'",
-    "contactUrl": "mailto:nivyasharma361@gmail.com"
+    "feedbackUrl": "TODO: form link (https://...) or mailto: address for the 'Share your experience' link under provider reviews",
+    "contactUrl": "mailto:nivyasharma361@gmail.com",
+    "plannerSurveyUrl": "TODO: link to your planner interest survey (e.g. https://docs.google.com/forms/d/e/.../viewform)"
   },
   "home": {
     "eyebrow": "A safe space for Indian mothers in the U.S.",
@@ -264,28 +265,46 @@
   "search": {
     "intro": [
       "Every mother's needs are different, and the right care should fit yours. This is where you compare providers side by side—by service, distance, price, ratings and reviews from other mothers—and zero in on the care that feels right for you."
-    ],
-    "getInTouch": {
-      "heading": "Get in touch!",
-      "body": "Couldn't find what you were looking for? Tell us what you needed and roughly where. It helps us decide what to add next.",
-      "linkLabel": "Tell us what's missing",
-      "note": "Opens a separate form or email. Only what you choose to write is shared."
-    }
+    ]
   },
   "upcoming": {
     "eyebrow": "On the way",
     "title": "Upcoming",
-    "intro": "Things we're building next. They aren't available yet.",
+    "intro": "Things we're building next. They aren't available yet, but you can help shape them.",
     "items": [
       {
-        "name": "Prenatal and Postpartum Care Planning",
+        "name": "Prenatal & Postpartum Care Planner",
         "badge": "Coming soon",
         "status": "Not available yet",
         "body": [
-          "A place to plan the care you'll want during pregnancy and after birth.",
-          "TODO: Describe what it will include and, if you like, roughly when you expect it."
+          "Tell us what you need and how you picture your pregnancy and postpartum care, and we'll plan the whole package around you—from classes and therapy to doulas, lactation support and childcare.",
+          "If you'd like, we'll also book everything for you, based on the providers, times and budget you prefer."
         ],
-        "ctaLabel": "Tell us what you'd want"
+        "stepsHeading": "How it would work",
+        "steps": [
+          {
+            "title": "Tell us about you",
+            "text": "Your stage, what you need, and how you envision your care—preferences, budget, schedule and language."
+          },
+          {
+            "title": "We plan your package",
+            "text": "A personal care plan that brings together the services and providers that fit you."
+          },
+          {
+            "title": "We book it for you",
+            "text": "Optional: we handle the appointments based on what you prefer, so you can focus on you and your baby."
+          }
+        ],
+        "survey": {
+          "heading": "Would you use it?",
+          "body": [
+            "We're gauging interest before we launch. A one-minute survey helps us build the planner around what mothers actually need."
+          ],
+          "linkLabel": "Take the 1-minute survey",
+          "embed": true,
+          "embedLabel": "Answer it here",
+          "note": "The survey is hosted by a separate form service. It loads only if you choose to open it, and only what you answer is shared."
+        }
       }
     ]
   }

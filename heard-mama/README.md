@@ -10,7 +10,7 @@ The site has four tabs, each with its own link (hash routes, so the back button 
 | Home | `#/home` (default) | Welcome, what Heard, Mama is, vision, origin story, a featured quote, contact |
 | WhatsApp Community | `#/community` | The WhatsApp groups with Join buttons, and testimonials |
 | Search Your Care | `#/search` | Answer "Who are you?" and "What are you looking for?", enter a ZIP, then narrow by insurance, sliding scale, free consultation, rating, price level and language; sort by distance, rating, reviews or price; read reviews and price lists on each card; and compare up to 4 providers side by side |
-| Upcoming | `#/upcoming` | Coming-soon features (Prenatal and Postpartum Care Planning) |
+| Upcoming | `#/upcoming` | Coming-soon features: the Prenatal & Postpartum Care Planner, with an interest survey |
 
 ## Edit the page text and links
 
@@ -18,8 +18,13 @@ All copy and links for Home, WhatsApp Community, Upcoming and the "Get in touch!
 `data/site-content.json`. No code changes are needed.
 
 - Anything containing `TODO` is a placeholder. It shows on the site with a dashed outline until you replace it.
-- `links.feedbackUrl` is the target for "Get in touch!" (Search) and "Tell us what you'd want" (Upcoming).
+- `links.feedbackUrl` is the target for "Share your experience" under provider reviews (Search Your Care).
   `links.contactUrl` is the target for "Contact us" (Home). Each one is a form link (`https://...`) or `mailto:`.
+- `links.plannerSurveyUrl` is the interest survey on the Upcoming tab. Make the form in Google Forms (or Tally,
+  Microsoft Forms, ...) and paste its link. With `"embed": true` (in `upcoming.items[].survey`) visitors get an
+  "Answer it here" button that loads the form into the page only when clicked, plus an "Open in a new tab" link;
+  with `"embed": false` it's just a link. For Google Forms use the full `docs.google.com/forms/.../viewform` link
+  (not a `forms.gle` short link) so it can be shown inside the page.
 - Each WhatsApp group has `name`, `description` and `inviteUrl`. Testimonials have `quote`, `name` and an optional `context`.
 - Set `"sample": false` (or delete it) once a group, testimonial or the quote is real. That removes its "Placeholder" tag.
 - A link field still set to `TODO` shows a greyed "Link coming soon" label instead of a button.

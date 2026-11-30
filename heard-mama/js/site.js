@@ -161,20 +161,46 @@
             it.status ? h('span', { class: 'soon-status' }, it.status) : null),
           h('h2', { id: 'soon-' + i }, t(it.name)),
           paras(it.body),
+          it.steps && it.steps.length
+            ? [it.stepsHeading ? h('h3', { class: 'list-heading' }, t(it.stepsHeading)) : null,
+               h('ol', { class: 'steps' }, it.steps.map((st) => h('li', {}, h('strong', {}, t(st.title)), h('span', {}, t(st.text)))))]
+            : null,
+          it.survey ? survey(it.survey, links.plannerSurveyUrl, 'survey-' + i) : null,
           it.ctaLabel ? h('div', { class: 'cta-row' }, cta(links.feedbackUrl, it.ctaLabel, 'btn btn-outline')) : null)));
+  }
+
+  // Interest survey. The form lives on an outside form service (Google Forms, Tally, ...), so nothing
+  // loads from it until the visitor asks: either a link that opens it in a new tab, or (embed: true)
+  // a button that loads it into the page.
+  function survey(sv, url, id) {
+    const box = h('section', { class: 'survey', 'aria-labelledby': id },
+      h('h3', { id }, t(sv.heading)),
+      paras(sv.body));
+    const row = h('div', { class: 'cta-row' });
+    if (sv.embed && isLink(url) && url.startsWith('https://')) {
+      let src = url;
+      // Google Forms only allows being shown inside another page with embedded=true.
+      if (/^https:\/\/docs\.google\.com\/forms\//.test(src) && !/[?&]embedded=true/.test(src)) src += (src.includes('?') ? '&' : '?') + 'embedded=true';
+      row.append(h('button', { type: 'button', class: 'btn btn-primary', onclick: () => {
+        const frame = h('iframe', { src, title: sv.heading, class: 'survey-frame', loading: 'lazy' });
+        row.replaceWith(frame,
+          h('p', { class: 'fine' }, 'Trouble seeing the form? ', h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Open it in a new tab')));
+        frame.focus();
+      } }, sv.embedLabel || 'Answer it here'),
+      cta(url, 'Open in a new tab', 'btn btn-outline'));
+    } else {
+      row.append(cta(url, sv.linkLabel || 'Take the survey'));
+    }
+    box.append(row);
+    if (sv.note) box.append(h('p', { class: 'fine' }, sv.note));
+    return box;
   }
 
   function renderSearchIntro(c) {
     fill('#search-intro', paras(c, 'lede why'));
   }
 
-  function renderSearchFeedback(c, links) {
-    fill('#feedback-search', 
-      h('h2', {}, t(c.heading)),
-      h('p', {}, t(c.body)),
-      cta(links.feedbackUrl, c.linkLabel, 'btn btn-outline'),
-      c.note ? h('p', { class: 'fine' }, c.note) : null);
-  }
+
 
   async function loadContent() {
     try {
@@ -187,7 +213,6 @@
       renderUpcoming(c.upcoming, links);
       window.HeardMamaLinks = links;   // read by js/app.js (e.g. "Share your experience" under reviews)
       renderSearchIntro(c.search.intro);
-      renderSearchFeedback(c.search.getInTouch, links);
     } catch (e) {
       const msg = () => h('div', { class: 'notice warn' }, h('p', {},
         'We couldn’t load this page’s content. If you opened this file straight from your computer, serve the folder over http instead (for example: npm run serve).'));
