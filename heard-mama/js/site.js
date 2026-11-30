@@ -36,7 +36,7 @@
   const isLink = (s) => typeof s === 'string' && /^(https:\/\/|mailto:)/.test(s);
   // Text node, or an outlined span when the text is still a placeholder.
   const t = (s) => (isTodo(s) ? h('span', { class: 'todo' }, s) : s);
-  const paras = (list, cls) => (Array.isArray(list) ? list : [list]).filter(Boolean).map((s) => h('p', { class: cls }, t(s)));
+  const paras = (list, cls) => (Array.isArray(list) ? list : [list || '']).filter(Boolean).map((s) => h('p', { class: cls }, t(s)));
   const placeholderTag = (item) => (item && item.sample ? h('span', { class: 'sample-tag' }, 'Placeholder') : null);
 
   // A button-styled link, or a clearly-not-a-link label if the target hasn't been filled in yet.
@@ -70,7 +70,12 @@
         h('div', { class: 'cta-row' }, (c.ctas || []).map((x, i) =>
           h('a', { class: 'btn ' + (i === 0 ? 'btn-primary' : 'btn-outline'), href: '#/' + x.route }, x.label)))),
 
-      section('home-about', c.about.heading, paras(c.about.body)),
+      section('home-about', c.about.heading, paras(c.about.body),
+        c.about.bullets && c.about.bullets.length
+          ? [c.about.listHeading ? h('h3', { class: 'list-heading' }, t(c.about.listHeading)) : null,
+             h('ul', { class: 'checklist' }, c.about.bullets.map((x) => h('li', {}, t(x))))]
+          : null,
+        paras(c.about.after)),
       section('home-vision', c.vision.heading, paras(c.vision.body)),
       section('home-origin', c.origin.heading, paras(c.origin.body),
         c.origin.milestones && c.origin.milestones.length

@@ -6,43 +6,71 @@
     "Set \"sample\": false (or delete it) on a group, testimonial or quote once it is real; that removes its 'Placeholder' tag.",
     "Run `npm run build:data` after editing: it checks this file's links along with the provider data."
   ],
-
   "links": {
     "feedbackUrl": "TODO: form link (https://...) or mailto:you@example.org for 'Get in touch!' and 'Tell us what you'd want'",
     "contactUrl": "TODO: form link (https://...) or mailto:you@example.org for 'Contact us' on Home"
   },
-
   "home": {
-    "eyebrow": "Care for mama, baby & family",
-    "title": "Welcome to Heard Mama",
+    "eyebrow": "A safe space for Indian mothers in the U.S.",
+    "title": "Welcome to Heard, Mama",
     "welcome": [
-      "TODO: A short welcome in your own words (one or two sentences)."
+      "Motherhood is deeply rewarding—and often overwhelming, especially when experienced far from home. Heard, Mama is a safe, culturally rooted space where Indian women in the U.S. can connect, share, and feel truly heard—from conception through early childhood."
     ],
     "ctas": [
-      { "label": "Search your care", "route": "search" },
-      { "label": "Join the WhatsApp community", "route": "community" }
+      {
+        "label": "Search your care",
+        "route": "search"
+      },
+      {
+        "label": "Join the WhatsApp community",
+        "route": "community"
+      }
     ],
     "about": {
-      "heading": "What is Heard Mama?",
+      "heading": "What is Heard, Mama?",
       "body": [
-        "Heard Mama is a free guide to care for pregnant and new mothers and their families: yoga, pelvic floor therapy, doulas, lactation support, therapy, childcare and more.",
-        "Search by ZIP code to find providers near you, providers who come to your home, and providers you can see online. There are no accounts and no sign-up, and nothing you type leaves your device."
+        "A supportive WhatsApp community for Indian mothers in the U.S., with 170+ members and 20+ opt-in groups based on stage and topic: trying to conceive, each month of pregnancy, postpartum recovery, mental health, breastfeeding, and childcare from the newborn months to age six.",
+        "Whether you're trying to conceive, expecting, newly postpartum, or raising young children—you don't have to navigate this journey alone."
+      ],
+      "listHeading": "What makes Heard, Mama unique",
+      "bullets": [
+        "Stage-based support (TTC, pregnancy, postpartum, childcare)",
+        "Judgment-free, mental health–aware conversations",
+        "Peer support from women in the same phase of motherhood",
+        "Opt-in groups—join only what's relevant to you",
+        "Moderated spaces, including invite-only groups for sensitive topics",
+        "Weekly prompts, check-ins, polls, and story-sharing",
+        "Respect, confidentiality, and kindness at the core"
+      ],
+      "after": [
+        "This site also helps you find care near you—yoga, pelvic floor therapy, doulas, lactation support, therapy, childcare and more—under Search Your Care. No accounts, no sign-up, and nothing you type leaves your device."
       ]
     },
     "vision": {
       "heading": "Our vision",
       "body": [
-        "TODO: Your vision for Heard Mama (a short paragraph or two)."
+        "Our mission is to create a safe, inclusive, and culturally rooted community for Indian mothers in the United States—where women can share their motherhood journeys, find emotional and practical support, and feel seen at every stage from conception to early childhood.",
+        "We aim to bridge modern science with traditional wisdom, foster honest conversations without judgment, and build a trusted space where no mother feels alone in her journey."
       ]
     },
     "origin": {
       "heading": "Started last November",
       "body": [
-        "TODO: The short story of how Heard Mama started."
+        "Heard, Mama was launched last November by a pregnant mother who experienced firsthand the struggles of not having a community."
       ],
       "milestones": [
-        { "when": "TODO: Month Year", "text": "TODO: What happened (e.g. the first WhatsApp group opened)." },
-        { "when": "TODO: Month Year", "text": "TODO: Another milestone, or delete this entry." }
+        {
+          "when": "November",
+          "text": "The Heard, Mama WhatsApp community launches."
+        },
+        {
+          "when": "Today",
+          "text": "170+ members across 20+ groups, with moderators in each group and in-person catch-ups for Massachusetts-based mothers."
+        },
+        {
+          "when": "Next",
+          "text": "A Heard, Mama app, planned once the WhatsApp community grows past 300 members."
+        }
       ]
     },
     "quote": {
@@ -59,7 +87,6 @@
       "linkLabel": "Contact us"
     }
   },
-
   "community": {
     "eyebrow": "Mamas supporting mamas",
     "title": "WhatsApp Community",
@@ -93,13 +120,27 @@
     "testimonials": {
       "heading": "What members say",
       "items": [
-        { "quote": "TODO: A real member's words, shared with their permission.", "name": "TODO: Initials", "context": "TODO: Optional context, e.g. 'Mom of a 4-month-old'", "sample": true },
-        { "quote": "TODO: A real member's words, shared with their permission.", "name": "TODO: Initials", "context": "", "sample": true },
-        { "quote": "TODO: A real member's words, shared with their permission.", "name": "TODO: Initials", "context": "", "sample": true }
+        {
+          "quote": "TODO: A real member's words, shared with their permission.",
+          "name": "TODO: Initials",
+          "context": "TODO: Optional context, e.g. 'Mom of a 4-month-old'",
+          "sample": true
+        },
+        {
+          "quote": "TODO: A real member's words, shared with their permission.",
+          "name": "TODO: Initials",
+          "context": "",
+          "sample": true
+        },
+        {
+          "quote": "TODO: A real member's words, shared with their permission.",
+          "name": "TODO: Initials",
+          "context": "",
+          "sample": true
+        }
       ]
     }
   },
-
   "search": {
     "getInTouch": {
       "heading": "Get in touch!",
@@ -108,7 +149,6 @@
       "note": "Opens a separate form or email. Only what you choose to write is shared."
     }
   },
-
   "upcoming": {
     "eyebrow": "On the way",
     "title": "Upcoming",
