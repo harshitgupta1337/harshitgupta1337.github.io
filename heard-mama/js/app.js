@@ -364,17 +364,13 @@
     if (!p.reviews || !p.reviews.length) return null;
     const when = (d) => new Date(d.length === 7 ? d + '-01T00:00:00Z' : d + 'T00:00:00Z')
       .toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-    const share = window.HeardMamaLinks && /^(https:\/\/|mailto:)/.test(window.HeardMamaLinks.feedbackUrl || '')
-      ? window.HeardMamaLinks.feedbackUrl : null;
     return h('details', { class: 'reviews' },
       h('summary', {}, `Read ${plural(p.reviews.length, 'review', 'reviews')}`),
       h('ul', {}, [...p.reviews].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map((r) =>
         h('li', {},
           h('p', { class: 'rating' }, stars(r.rating, 'sm'), h('span', { class: 'visually-hidden' }, `${r.rating} out of 5. `)),
           h('p', { class: 'review-text' }, r.text),
-          h('p', { class: 'review-by' }, '— ', r.author || 'Anonymous', r.date ? `, ${when(r.date)}` : '')))),
-      share ? h('p', { class: 'review-by' }, 'Been here? ',
-        h('a', { href: share, target: share.startsWith('https') ? '_blank' : null, rel: 'noopener noreferrer' }, 'Share your experience')) : null);
+          h('p', { class: 'review-by' }, '— ', r.author || 'Anonymous', r.date ? `, ${when(r.date)}` : '')))));
   }
 
   function card(p, ctx) {

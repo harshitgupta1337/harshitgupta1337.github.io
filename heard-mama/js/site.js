@@ -211,7 +211,6 @@
       renderHome(c.home, links);
       renderCommunity(c.community, links);
       renderUpcoming(c.upcoming, links);
-      window.HeardMamaLinks = links;   // read by js/app.js (e.g. "Share your experience" under reviews)
       renderSearchIntro(c.search.intro);
     } catch (e) {
       const msg = () => h('div', { class: 'notice warn' }, h('p', {},

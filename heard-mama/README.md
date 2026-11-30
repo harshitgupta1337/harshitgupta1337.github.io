@@ -18,8 +18,7 @@ All copy and links for Home, WhatsApp Community, Upcoming and the "Get in touch!
 `data/site-content.json`. No code changes are needed.
 
 - Anything containing `TODO` is a placeholder. It shows on the site with a dashed outline until you replace it.
-- `links.feedbackUrl` is the target for "Share your experience" under provider reviews (Search Your Care).
-  `links.contactUrl` is the target for "Contact us" (Home). Each one is a form link (`https://...`) or `mailto:`.
+- `links.contactUrl` is the target for "Contact us" (Home): a form link (`https://...`) or `mailto:`.
 - `links.plannerSurveyUrl` is the interest survey on the Upcoming tab. Make the form in Google Forms (or Tally,
   Microsoft Forms, ...) and paste its link. With `"embed": true` (in `upcoming.items[].survey`) visitors get an
   "Answer it here" button that loads the form into the page only when clicked, plus an "Open in a new tab" link;
