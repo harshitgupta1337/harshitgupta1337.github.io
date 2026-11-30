@@ -2,13 +2,14 @@
   "_howToEdit": [
     "This file holds the words and links for the Home, WhatsApp Community and Upcoming tabs, and the 'Get in touch!' box on Search Your Care.",
     "Anything containing TODO is a placeholder. It shows on the site with a dashed outline until you replace it.",
-    "Fields ending in 'Url' must be a real link starting with https:// or mailto:, or a TODO placeholder. A TODO link shows as 'Link coming soon' instead of a button.",
+    "Fields ending in 'Url' must be a real link starting with https:// or mailto:, or a TODO placeholder. A TODO link shows as 'Link coming soon' instead of a button. links.communityUrl is the main WhatsApp community invite (Home button + top of the Community tab).",
     "Set \"sample\": false (or delete it) on a group, testimonial or quote once it is real; that removes its 'Placeholder' tag.",
     "Run `npm run build:data` after editing: it checks this file's links along with the provider data."
   ],
   "links": {
+    "communityUrl": "https://chat.whatsapp.com/LTE8w5U5BkVAWSOF14t0tZ",
     "feedbackUrl": "TODO: form link (https://...) or mailto:you@example.org for 'Get in touch!' and 'Tell us what you'd want'",
-    "contactUrl": "TODO: form link (https://...) or mailto:you@example.org for 'Contact us' on Home"
+    "contactUrl": "mailto:nivyasharma361@gmail.com"
   },
   "home": {
     "eyebrow": "A safe space for Indian mothers in the U.S.",
@@ -23,7 +24,7 @@
       },
       {
         "label": "Join the WhatsApp community",
-        "route": "community"
+        "link": "communityUrl"
       }
     ],
     "about": {
@@ -74,17 +75,19 @@
       ]
     },
     "quote": {
-      "text": "TODO: Paste the quote you want to feature here.",
-      "attribution": "TODO: Who said it",
+      "text": "It takes a village to raise a child, but it also takes a village to support a mother",
+      "attribution": "Every Mothers Village",
       "source": "",
-      "sample": true
+      "sample": false
     },
     "contact": {
       "heading": "Contact us",
       "body": [
         "Questions, ideas, or want to help? We'd love to hear from you."
       ],
-      "linkLabel": "Contact us"
+      "name": "Nivya Sharma",
+      "email": "nivyasharma361@gmail.com",
+      "linkLabel": "Email us"
     }
   },
   "community": {
@@ -93,6 +96,9 @@
     "intro": [
       "TODO: A sentence or two about who the community is for and what happens in the groups."
     ],
+    "joinCommunity": {
+      "label": "Join the Heard, Mama WhatsApp community"
+    },
     "botNote": "These groups are managed by a bot. TODO: one line on what the bot does (for example, how joining or posting rules work).",
     "privacyNote": "Join links open WhatsApp, a separate service with its own privacy policy.",
     "groupsHeading": "Our groups",

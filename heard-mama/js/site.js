@@ -67,8 +67,10 @@
         c.eyebrow ? h('p', { class: 'eyebrow' }, c.eyebrow) : null,
         h('h1', {}, t(c.title)),
         paras(c.welcome, 'lede'),
-        h('div', { class: 'cta-row' }, (c.ctas || []).map((x, i) =>
-          h('a', { class: 'btn ' + (i === 0 ? 'btn-primary' : 'btn-outline'), href: '#/' + x.route }, x.label)))),
+        h('div', { class: 'cta-row' }, (c.ctas || []).map((x, i) => {
+          const cls = 'btn ' + (i === 0 ? 'btn-primary' : 'btn-outline');
+          return x.link ? cta(links[x.link], x.label, cls) : h('a', { class: cls, href: '#/' + x.route }, x.label);
+        }))),
 
       section('home-about', c.about.heading, paras(c.about.body),
         c.about.bullets && c.about.bullets.length
@@ -89,14 +91,21 @@
         cite.length ? h('figcaption', {}, '— ', cite.map((s, i) => [i ? ', ' : '', i ? h('cite', {}, t(s)) : t(s)])) : null),
 
       section('home-contact', c.contact.heading, paras(c.contact.body),
+        c.contact.name || c.contact.email
+          ? h('p', { class: 'contact-card' },
+              c.contact.name ? h('strong', {}, t(c.contact.name)) : null,
+              c.contact.name && c.contact.email ? h('br') : null,
+              c.contact.email ? t(c.contact.email) : null)
+          : null,
         h('div', { class: 'cta-row' }, cta(links.contactUrl, c.contact.linkLabel))));
   }
 
-  function renderCommunity(c) {
+  function renderCommunity(c, links) {
     const groups = c.groups || [];
     const tm = c.testimonials || { items: [] };
     $('#community-root').replaceChildren(
       pageHead(c),
+      c.joinCommunity ? h('div', { class: 'cta-row' }, cta(links.communityUrl, c.joinCommunity.label)) : null,
       h('p', { class: 'note' }, icon(CHAT_ICON), h('span', {}, t(c.botNote))),
 
       section('community-groups', c.groupsHeading,
@@ -150,7 +159,7 @@
       const c = await r.json();
       const links = c.links || {};
       renderHome(c.home, links);
-      renderCommunity(c.community);
+      renderCommunity(c.community, links);
       renderUpcoming(c.upcoming, links);
       renderSearchFeedback(c.search.getInTouch, links);
     } catch (e) {
