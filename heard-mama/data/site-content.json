@@ -97,7 +97,6 @@
     "joinCommunity": {
       "label": "Join the Heard, Mama WhatsApp community"
     },
-    "botNote": "These groups are managed by a bot. TODO: one line on what the bot does (for example, how joining or posting rules work).",
     "privacyNote": "Join links open WhatsApp, a separate service with its own privacy policy.",
     "groupsHeading": "Our groups",
     "groupsIntro": [

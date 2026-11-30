@@ -31,6 +31,9 @@
   const CHAT_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.9A8 8 0 1 1 21 12z"/></svg>';
   const icon = (svg) => { const s = document.createElement('span'); s.className = 'icon'; s.innerHTML = svg; return s; };
 
+  // replaceChildren() would print a skipped (null) section as the text "null", so drop empties first.
+  const fill = (sel, ...kids) => $(sel).replaceChildren(...kids.flat(Infinity).filter((k) => k != null && k !== false && k !== ''));
+
   /* ---------- content helpers ---------- */
   const isTodo = (s) => typeof s === 'string' && /\bTODO\b/.test(s);
   const isLink = (s) => typeof s === 'string' && /^(https:\/\/|mailto:)/.test(s);
@@ -62,7 +65,7 @@
   function renderHome(c, links) {
     const q = c.quote || {};
     const cite = [q.attribution, q.source].filter(Boolean);
-    $('#home-root').replaceChildren(
+    fill('#home-root', 
       h('header', { class: 'page-head hero' },
         c.eyebrow ? h('p', { class: 'eyebrow' }, c.eyebrow) : null,
         h('h1', {}, t(c.title)),
@@ -124,7 +127,7 @@
             })())
           : null);
 
-    $('#community-root').replaceChildren(
+    fill('#community-root', 
       pageHead(c),
       c.joinCommunity ? h('div', { class: 'cta-row' }, cta(links.communityUrl, c.joinCommunity.label)) : null,
       c.botNote ? h('p', { class: 'note' }, icon(CHAT_ICON), h('span', {}, t(c.botNote))) : null,
@@ -149,7 +152,7 @@
   }
 
   function renderUpcoming(c, links) {
-    $('#upcoming-root').replaceChildren(
+    fill('#upcoming-root', 
       pageHead(c),
       ...(c.items || []).map((it, i) =>
         h('article', { class: 'soon', 'aria-labelledby': 'soon-' + i },
@@ -162,7 +165,7 @@
   }
 
   function renderSearchFeedback(c, links) {
-    $('#feedback-search').replaceChildren(
+    fill('#feedback-search', 
       h('h2', {}, t(c.heading)),
       h('p', {}, t(c.body)),
       cta(links.feedbackUrl, c.linkLabel, 'btn btn-outline'),

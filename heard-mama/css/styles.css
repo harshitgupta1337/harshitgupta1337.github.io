@@ -398,3 +398,4 @@ body:not([data-route="search"]) .view-toggle{display:none!important}
   *{transition:none!important; scroll-behavior:auto!important}
 }
 .page-section > .fine{margin-top:18px}
+.cta-row .btn{line-height:1.3; padding-block:12px; text-align:center}
