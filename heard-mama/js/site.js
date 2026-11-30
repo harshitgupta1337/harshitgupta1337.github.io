@@ -187,7 +187,7 @@
           h('p', { class: 'fine' }, 'Trouble seeing the form? ', h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, 'Open it in a new tab')));
         frame.focus();
       } }, sv.embedLabel || 'Answer it here'),
-      cta(url, 'Open in a new tab', 'btn btn-outline'));
+      cta(url, 'Open the form', 'btn btn-outline'));
     } else {
       row.append(cta(url, sv.linkLabel || 'Take the survey'));
     }
